@@ -126,12 +126,39 @@ st.html("""
   font-size:11px; color:#798D7C; margin-top:12px;
 }
 [data-testid="stFileUploaderDropzone"] {
-  display:flex !important; justify-content:center !important; align-items:center !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:9px !important;
   background:#F8FBF8 !important;
   border:1.5px dashed #B5D4BD !important;
   border-radius:14px !important;
-  min-height:142px !important; padding:20px !important;
+  min-height:178px !important;
+  padding:22px 16px !important;
   transition:background .15s ease,border-color .15s ease;
+}
+/* Conteudo visual da area de upload: icone, instrucao e botao nativo. */
+[data-testid="stFileUploaderDropzone"]::before {
+  content:"";
+  display:block;
+  order:0;
+  width:31px;
+  height:31px;
+  flex:0 0 31px;
+  background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A9567' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 18a5 5 0 0 1-.9-9.9 6.5 6.5 0 0 1 12.2 1.3A4.5 4.5 0 0 1 18 18'/%3E%3Cpath d='M12 20V10m0 0-4 4m4-4 4 4'/%3E%3C/svg%3E");
+  pointer-events:none;
+}
+[data-testid="stFileUploaderDropzone"]::after {
+  content:"Arraste uma imagem ou selecione um arquivo";
+  display:block;
+  order:1;
+  color:#607968;
+  font-size:13px;
+  line-height:1.45;
+  text-align:center;
+  font-weight:500;
+  pointer-events:none;
 }
 [data-testid="stFileUploaderDropzone"]:hover,
 [data-testid="stFileUploaderDropzone"]:focus-within {
@@ -141,7 +168,8 @@ st.html("""
 [data-testid="stFileUploaderDropzoneInstructions"],
 [data-testid="stFileUploaderDropzone"] > svg { display:none !important; }
 [data-testid="stFileUploaderDropzone"] > div {
-  width:100%; margin:0 !important; display:flex;
+  width:100%; margin:3px 0 0 !important; display:flex;
+  order:2;
   align-items:center; justify-content:center;
 }
 [data-testid="stFileUploaderDropzone"] button {
@@ -255,7 +283,12 @@ div.stDownloadButton > button:focus-visible {
   .agro-hero h1 { font-size:26px; }
   .agro-hero p { font-size:13px; }
   .agro-panel-heading h2 { font-size:15px; }
-  [data-testid="stFileUploaderDropzone"] { min-height:124px !important; }
+  [data-testid="stFileUploaderDropzone"] {
+    min-height:164px !important;
+    padding:19px 12px !important;
+    gap:8px !important;
+  }
+  [data-testid="stFileUploaderDropzone"]::after { font-size:12px; }
   .agro-results-title { font-size:22px; }
   .agro-legend { gap:12px; }
 }
@@ -598,7 +631,7 @@ if foto_atual is None:
           <div class="agro-panel-icon agro-icon-photo" aria-hidden="true"></div>
           <div>
             <h2>Selecione uma fotografia</h2>
-            <p>Arraste uma imagem para a área abaixo ou clique no botão.</p>
+            <p>Envie uma imagem da lavoura para iniciar a análise.</p>
           </div>
         </div>
         """)
