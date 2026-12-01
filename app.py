@@ -339,6 +339,36 @@ div.stDownloadButton > button[kind="secondary"]:hover {
 }
 .agro-legend-item { display:inline-flex; align-items:center; gap:7px; }
 .agro-legend-dot { display:inline-block; width:11px; height:11px; border-radius:3px; }
+
+/* Legenda vinculada ao cartão central, com visual compacto. */
+.agro-mask-legend {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px 12px;
+  width:100%;
+  margin:13px 0 0;
+  padding:9px 8px;
+  background:#F0F7F1;
+  border:1px solid #DCEBDD;
+  border-radius:9px;
+  font-size:11px;
+  line-height:1.3;
+}
+.agro-mask-legend .agro-legend-item { gap:5px; white-space:nowrap; }
+.agro-mask-legend .agro-legend-dot { flex:0 0 9px; width:9px; height:9px; }
+/* As três caixas preenchem a altura da mesma linha no desktop. */
+[data-testid="stHorizontalBlock"]:has(.agro-image-title) {
+  align-items:stretch;
+}
+[data-testid="stHorizontalBlock"]:has(.agro-image-title) > [data-testid="stColumn"] {
+  align-self:stretch;
+}
+[data-testid="stHorizontalBlock"]:has(.agro-image-title)
+  [data-testid="stVerticalBlockBorderWrapper"]:has(.agro-image-title) {
+  height:100%;
+}
+
 .agro-footer {
   padding-top:20px; margin-top:38px; border-top:1px solid #DFE9E1;
   font-size:11px; line-height:1.75; color:#829283;
@@ -1031,6 +1061,21 @@ else:
                 """)
                 st.image(resultado["mascara"], use_container_width=True)
 
+                st.html("""
+                <div class="agro-legend agro-mask-legend"
+                     aria-label="Legenda das classes da máscara">
+                  <span class="agro-legend-item">
+                    <span class="agro-legend-dot" style="background:#404040"></span>Solo
+                  </span>
+                  <span class="agro-legend-item">
+                    <span class="agro-legend-dot" style="background:#20B65A"></span>Cultivo
+                  </span>
+                  <span class="agro-legend-item">
+                    <span class="agro-legend-dot" style="background:#F04444"></span>Daninhas
+                  </span>
+                </div>
+                """)
+
         with coluna3:
             with st.container(border=True):
                 st.html("""
@@ -1039,19 +1084,7 @@ else:
                 """)
                 st.image(resultado["sobreposicao"], use_container_width=True)
 
-        st.html("""
-        <div class="agro-legend">
-          <div class="agro-legend-item">
-            <span class="agro-legend-dot" style="background:#20B65A"></span>Cultivo
-          </div>
-          <div class="agro-legend-item">
-            <span class="agro-legend-dot" style="background:#F04444"></span>Plantas daninhas
-          </div>
-          <div class="agro-legend-item">
-            <span class="agro-legend-dot" style="background:#404040"></span>Solo
-          </div>
-        </div>
-        """)
+
 
         # ==================================
         # 11.3. DOWNLOAD DOS RESULTADOS
