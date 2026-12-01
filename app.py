@@ -245,6 +245,12 @@ div.stDownloadButton > button:focus-visible {
   display:flex; align-items:flex-start; gap:12px;
   background:#FFFFFF; border:1px solid #E2EBE3;
   border-radius:14px; padding:17px 15px;
+  box-shadow:0 4px 14px rgba(28, 76, 44, 0.06);
+  transition:box-shadow .18s ease, border-color .18s ease;
+}
+.agro-step:hover {
+  border-color:#C9DDCF;
+  box-shadow:0 6px 19px rgba(28, 76, 44, 0.085);
 }
 .agro-step-number {
   flex:0 0 27px; height:27px; width:27px;
