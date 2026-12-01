@@ -165,7 +165,13 @@ st.html("""
   background:#F0F8F1 !important;
   border-color:#4A9567 !important;
 }
-[data-testid="stFileUploaderDropzoneInstructions"],
+/* Ocultar SOMENTE a linha nativa de limite/tipos do Streamlit.
+   Não esconder o contêiner: preserva a posição do botão e a área de progresso. */
+[data-testid="stFileDropzoneInstructions"] small,
+[data-testid="stFileUploaderDropzoneInstructions"] small,
+[data-testid="stFileUploaderDropzone"] > div > div > small {
+  display:none !important;
+}
 [data-testid="stFileUploaderDropzone"] > svg { display:none !important; }
 /* O Streamlit pode usar div ou section como filho direto.
    Ordenamos TODOS os filhos nativos depois do texto instrutivo. */
@@ -419,9 +425,9 @@ div.stDownloadButton > button[kind="secondary"]:hover {
 [data-testid="stFileUploaderDropzone"] {
   position:relative !important;
   overflow:hidden !important;
-  min-height:226px !important;
+  min-height:185px !important;
   height:auto !important;
-  padding:18px 14px 83px !important;
+  padding:15px 14px 66px !important;
   justify-content:flex-start !important;
   align-items:center !important;
   gap:9px !important;
@@ -462,7 +468,7 @@ div.stDownloadButton > button[kind="secondary"]:hover {
   left:50% !important;
   right:auto !important;
   top:auto !important;
-  bottom:16px !important;
+  bottom:12px !important;
   transform:translateX(-50%) !important;
   z-index:2 !important;
   box-sizing:border-box !important;
@@ -474,8 +480,8 @@ div.stDownloadButton > button[kind="secondary"]:hover {
 }
 @media (max-width:520px) {
   [data-testid="stFileUploaderDropzone"] {
-    min-height:215px !important;
-    padding:15px 11px 79px !important;
+    min-height:182px !important;
+    padding:14px 11px 66px !important;
   }
   [data-testid="stFileUploaderDropzone"]::after {
     font-size:12px !important;
