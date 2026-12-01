@@ -178,7 +178,7 @@ st.html("""
 [data-testid="stFileUploaderDropzone"]::after {
   order: 2 !important;
 }
-[data-testid="stFileUploaderDropzone"] > div,
+[data-testid="stFileUploaderDropzone"] > div:not([data-testid="stFileUploaderDropzoneInstructions"]):not([data-testid="stFileDropzoneInstructions"]),
 [data-testid="stFileUploaderDropzone"] > section {
   width:100%;
   margin:3px 0 0 !important;
@@ -406,6 +406,12 @@ div.stDownloadButton > button[kind="secondary"]:hover {
   .agro-legend { gap:12px; }
 }
 
+/* As instruções nativas ficam ocultas, mas seus irmãos continuam
+   organizados normalmente para não prejudicar o upload e o progresso. */
+[data-testid="stFileUploaderDropzone"] > [data-testid="stFileUploaderDropzoneInstructions"],
+[data-testid="stFileUploaderDropzone"] > [data-testid="stFileDropzoneInstructions"] {
+  display:none !important;
+}
 /* UPLOAD RESPONSIVO ESTÁVEL:
    O Streamlit 2026 coloca o chip do arquivo junto do botão dentro da dropzone.
    A posição do botão não depende da presença do chip ou da fase de upload.
@@ -426,7 +432,7 @@ div.stDownloadButton > button[kind="secondary"]:hover {
   align-items:center !important;
   gap:9px !important;
 }
-[data-testid="stFileUploaderDropzone"] > div,
+[data-testid="stFileUploaderDropzone"] > div:not([data-testid="stFileUploaderDropzoneInstructions"]):not([data-testid="stFileDropzoneInstructions"]),
 [data-testid="stFileUploaderDropzone"] > section {
   box-sizing:border-box !important;
   width:100% !important;
