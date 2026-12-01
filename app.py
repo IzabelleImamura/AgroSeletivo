@@ -165,29 +165,8 @@ st.html("""
   background:#F0F8F1 !important;
   border-color:#4A9567 !important;
 }
-/* Ocultar SOMENTE a linha nativa de limite/tipos do Streamlit.
-   Não esconder o contêiner: preserva a posição do botão e a área de progresso. */
-[data-testid="stFileDropzoneInstructions"] small,
-[data-testid="stFileUploaderDropzoneInstructions"] small,
-[data-testid="stFileUploaderDropzone"] > div > div > small {
-  display:none !important;
-}
+[data-testid="stFileUploaderDropzoneInstructions"],
 [data-testid="stFileUploaderDropzone"] > svg { display:none !important; }
-
-/* O texto "200MB per file • PNG, JPG" é um elemento <small>
-   interno do Streamlit; ocultar o <small> SEM remover o contêiner
-   para não alterar o layout do progresso nem a posição do botão. */
-[data-testid="stFileUploader"] [data-testid="stFileUploaderDropzone"] small,
-[data-testid="stFileUploaderDropzone"] small,
-[data-testid="stFileUploaderDropzoneInstructions"] small,
-[data-testid="stFileDropzoneInstructions"] small {
-  display:none !important;
-  visibility:hidden !important;
-  height:0 !important;
-  margin:0 !important;
-  padding:0 !important;
-}
-
 /* O Streamlit pode usar div ou section como filho direto.
    Ordenamos TODOS os filhos nativos depois do texto instrutivo. */
 [data-testid="stFileUploaderDropzone"] > * {
@@ -440,9 +419,9 @@ div.stDownloadButton > button[kind="secondary"]:hover {
 [data-testid="stFileUploaderDropzone"] {
   position:relative !important;
   overflow:hidden !important;
-  min-height:185px !important;
+  min-height:226px !important;
   height:auto !important;
-  padding:15px 14px 66px !important;
+  padding:18px 14px 83px !important;
   justify-content:flex-start !important;
   align-items:center !important;
   gap:9px !important;
@@ -483,7 +462,7 @@ div.stDownloadButton > button[kind="secondary"]:hover {
   left:50% !important;
   right:auto !important;
   top:auto !important;
-  bottom:12px !important;
+  bottom:16px !important;
   transform:translateX(-50%) !important;
   z-index:2 !important;
   box-sizing:border-box !important;
@@ -495,8 +474,8 @@ div.stDownloadButton > button[kind="secondary"]:hover {
 }
 @media (max-width:520px) {
   [data-testid="stFileUploaderDropzone"] {
-    min-height:182px !important;
-    padding:14px 11px 66px !important;
+    min-height:215px !important;
+    padding:15px 11px 79px !important;
   }
   [data-testid="stFileUploaderDropzone"]::after {
     font-size:12px !important;
