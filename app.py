@@ -357,6 +357,12 @@ div.stDownloadButton > button[kind="secondary"]:hover {
 }
 .agro-mask-legend .agro-legend-item { gap:5px; white-space:nowrap; }
 .agro-mask-legend .agro-legend-dot { flex:0 0 9px; width:9px; height:9px; }
+/* Reserva exatamente o mesmo espaço da legenda nos cartões laterais.
+   Assim a altura final dos três cartões permanece igual no desktop. */
+.agro-legend-placeholder { visibility:hidden; pointer-events:none; }
+@media (max-width:800px) {
+  .agro-legend-placeholder { display:none; }
+}
 /* As três caixas preenchem a altura da mesma linha no desktop. */
 [data-testid="stHorizontalBlock"]:has(.agro-image-title) {
   align-items:stretch;
@@ -1053,6 +1059,21 @@ else:
                 """)
                 st.image(fotografia, use_container_width=True)
 
+                st.html("""
+                <div class="agro-legend agro-mask-legend agro-legend-placeholder"
+                     aria-hidden="true">
+                  <span class="agro-legend-item">
+                    <span class="agro-legend-dot" style="background:#404040"></span>Solo
+                  </span>
+                  <span class="agro-legend-item">
+                    <span class="agro-legend-dot" style="background:#20B65A"></span>Cultivo
+                  </span>
+                  <span class="agro-legend-item">
+                    <span class="agro-legend-dot" style="background:#F04444"></span>Daninhas
+                  </span>
+                </div>
+                """)
+
         with coluna2:
             with st.container(border=True):
                 st.html("""
@@ -1083,6 +1104,21 @@ else:
                 <div class="agro-image-caption">Regiões destacadas na fotografia</div>
                 """)
                 st.image(resultado["sobreposicao"], use_container_width=True)
+
+                st.html("""
+                <div class="agro-legend agro-mask-legend agro-legend-placeholder"
+                     aria-hidden="true">
+                  <span class="agro-legend-item">
+                    <span class="agro-legend-dot" style="background:#404040"></span>Solo
+                  </span>
+                  <span class="agro-legend-item">
+                    <span class="agro-legend-dot" style="background:#20B65A"></span>Cultivo
+                  </span>
+                  <span class="agro-legend-item">
+                    <span class="agro-legend-dot" style="background:#F04444"></span>Daninhas
+                  </span>
+                </div>
+                """)
 
 
 
