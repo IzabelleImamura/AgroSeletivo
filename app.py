@@ -998,7 +998,6 @@ else:
               Compare as três visualizações geradas para a mesma fotografia.
             </div>
           </div>
-          <div class="agro-badge">ANÁLISE CONCLUÍDA</div>
         </div>
         """)
 
