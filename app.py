@@ -270,6 +270,12 @@ div.stDownloadButton > button:focus-visible {
 .agro-results-sub { color:#748676; font-size:13px; margin-top:5px; line-height:1.5; }
 .agro-image-title { color:#1C472E; font-size:15px; font-weight:740; margin:0; }
 .agro-image-caption { color:#809183; font-size:11px; margin:4px 0 12px; }
+/* Realce discreto para os tres cartoes de visualizacao. */
+[data-testid="stVerticalBlockBorderWrapper"]:has(.agro-image-title) {
+  border-color:#D9E7DC !important;
+  box-shadow:0 5px 18px rgba(28,76,44,.075) !important;
+}
+
 [data-testid="stImage"] img { border-radius:11px; }
 .agro-legend {
   margin:17px 0 15px; display:flex; align-items:center; flex-wrap:wrap;
