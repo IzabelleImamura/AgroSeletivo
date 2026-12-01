@@ -554,6 +554,131 @@ div.stDownloadButton > button:hover {
   .agro-image-title { font-size: 14px; }
   [data-testid="stVerticalBlockBorderWrapper"] { padding: 0 !important; }
 }
+
+/* ==========================================
+   REFINAMENTO DE INTERFACE | DEZ 2026
+   ========================================== */
+.agro-header-description {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+    color:#60766A;
+}
+.agro-header-pill {
+    display:inline-flex;
+    align-items:center;
+    padding:7px 11px;
+    border-radius:999px;
+    border:1px solid #C6DDCE;
+    background:#EAF5ED;
+    color:#245C39;
+    font-size:10px;
+    font-weight:750;
+    letter-spacing:0.05em;
+}
+.agro-header { margin-bottom:34px; }
+.agro-title { max-width:780px; font-weight:760; }
+.agro-description { max-width:830px; line-height:1.6; }
+.agro-results-intro {
+    font-size:12px;
+    color:#758679;
+    margin:0 0 14px;
+}
+[data-testid="stFileUploaderDropzone"]::before {
+    flex-basis:44px;
+    width:44px;
+    height:44px;
+    border-radius:12px;
+    background-color:#EAF5ED;
+}
+[data-testid="stFileUploaderDropzone"]::after {
+    content:"PNG ou JPG · Escolha uma fotografia para começar";
+    color:#64786C;
+    font-size:12px;
+    font-weight:450;
+    order:2;
+}
+[data-testid="stFileUploaderDropzone"] > div {
+    order:1;
+    margin-left:0;
+}
+[data-testid="stFileUploaderDropzone"] button {
+    font-size:0 !important;
+    background:#FFFFFF !important;
+    border:1px solid #BCD5C4 !important;
+    color:#245C39 !important;
+    border-radius:10px !important;
+    min-height:42px !important;
+    padding:8px 14px !important;
+}
+[data-testid="stFileUploaderDropzone"] button::after {
+    content:"Selecionar imagem";
+    font-size:13px;
+    font-weight:650;
+}
+[data-testid="stFileUploaderDropzone"] button:hover {
+    background:#EAF5ED !important;
+    border-color:#75AA87 !important;
+}
+[data-testid="stFileUploaderDropzone"]:focus-within {
+    outline:2px solid #78A78A;
+    outline-offset:3px;
+}
+[data-testid="stAppViewContainer"] .stImage img {
+    box-shadow:0 1px 2px rgba(23,64,40,0.08);
+}
+/* Cartões apenas para a linha de três resultados;
+   :has permite distinguir esta linha do seletor do arquivo. */
+[data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]:nth-child(3))
+  > [data-testid="stColumn"]:has([data-testid="stImage"]) {
+    background:#FFFFFF;
+    border:1px solid #DCE8DE;
+    border-radius:16px;
+    padding:12px 12px 14px;
+    box-shadow:0 4px 18px rgba(21,62,38,0.045);
+    min-width:0;
+}
+[data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]:nth-child(3))
+  > [data-testid="stColumn"]:has([data-testid="stImage"]) img {
+    border-radius:10px !important;
+}
+[data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]:nth-child(3))
+  > [data-testid="stColumn"] .agro-image-title { margin-top:4px; }
+.agro-legend {
+    margin-top:14px;
+    padding:10px 14px;
+    background:#F0F6F1;
+    border:1px solid #DBEBDD;
+    width:fit-content;
+    border-radius:10px;
+}
+.agro-footer { margin-top:34px; }
+@media (max-width:650px) {
+    .agro-header { gap:10px; margin-bottom:22px; }
+    .agro-header-description { justify-content:flex-start; }
+    .agro-header-description .agro-header-pill { font-size:9px; }
+    [data-testid="stFileUploaderDropzone"] {
+        flex-wrap:wrap !important;
+        gap:9px !important;
+    }
+    [data-testid="stFileUploaderDropzone"]::after {
+        content:"PNG ou JPG";
+        font-size:11px;
+        order:2;
+    }
+    [data-testid="stFileUploaderDropzone"] button::after {
+        content:"Selecionar imagem";
+        font-size:11px;
+    }
+    [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]:nth-child(3))
+      > [data-testid="stColumn"]:has([data-testid="stImage"]) {
+        padding:10px 10px 13px;
+        border-radius:13px;
+    }
+    .agro-results-intro { font-size:11px; }
+}
 </style>
 """)
 
@@ -860,7 +985,8 @@ st.html("""
     </div>
 
     <div class="agro-header-description">
-        Análise de imagens agrícolas
+        <span class="agro-header-pill">PROVA DE CONCEITO</span>
+        <span>Visão computacional para agricultura</span>
     </div>
 
 </div>
@@ -873,12 +999,12 @@ st.html("""
 
 st.html("""
 <div class="agro-title">
-    Analisar fotografia
+    Análise de plantas daninhas
 </div>
 
 <div class="agro-description">
-    Selecione uma imagem para identificar áreas
-    de cultivo e possíveis plantas daninhas.
+    Envie uma fotografia de lavoura de beterraba e visualize as regiões
+    classificadas como solo, cultivo ou possíveis plantas daninhas.
 </div>
 """)
 
@@ -911,7 +1037,7 @@ if foto_atual is None:
 
             
             arquivo = st.file_uploader(
-                "Selecionar fotografia",
+                "Escolher fotografia para análise",
                 type=["png", "jpg", "jpeg"],
                 label_visibility="collapsed",
                 key=(
@@ -1193,6 +1319,12 @@ else:
         # 11.1. TRES VISUALIZACOES
         # ==================================
 
+        st.html("""
+        <div class="agro-results-intro">
+            Compare a imagem original com a máscara prevista e a sobreposição.
+        </div>
+        """)
+
         coluna1, coluna2, coluna3 = st.columns(
             3,
             gap="medium"
@@ -1257,7 +1389,7 @@ else:
             </div>
 
             <div class="agro-image-caption">
-                Regiões identificadas
+                Regiões destacadas sobre a fotografia
             </div>
             """)
 
