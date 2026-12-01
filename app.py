@@ -178,7 +178,7 @@ st.html("""
 [data-testid="stFileUploaderDropzone"]::after {
   order: 2 !important;
 }
-[data-testid="stFileUploaderDropzone"] > div,
+[data-testid="stFileUploaderDropzone"] > div:not([data-testid="stFileUploaderDropzoneInstructions"]):not([data-testid="stFileDropzoneInstructions"]),
 [data-testid="stFileUploaderDropzone"] > section {
   width:100%;
   margin:3px 0 0 !important;
@@ -406,6 +406,12 @@ div.stDownloadButton > button[kind="secondary"]:hover {
   .agro-legend { gap:12px; }
 }
 
+/* As instruções nativas ficam ocultas, mas seus irmãos continuam
+   organizados normalmente para não prejudicar o upload e o progresso. */
+[data-testid="stFileUploaderDropzone"] > [data-testid="stFileUploaderDropzoneInstructions"],
+[data-testid="stFileUploaderDropzone"] > [data-testid="stFileDropzoneInstructions"] {
+  display:none !important;
+}
 /* UPLOAD RESPONSIVO ESTÁVEL:
    O Streamlit 2026 coloca o chip do arquivo junto do botão dentro da dropzone.
    A posição do botão não depende da presença do chip ou da fase de upload.
@@ -419,14 +425,14 @@ div.stDownloadButton > button[kind="secondary"]:hover {
 [data-testid="stFileUploaderDropzone"] {
   position:relative !important;
   overflow:hidden !important;
-  min-height:226px !important;
+  min-height:166px !important;
   height:auto !important;
-  padding:18px 14px 83px !important;
+  padding:14px 14px 72px !important;
   justify-content:flex-start !important;
   align-items:center !important;
   gap:9px !important;
 }
-[data-testid="stFileUploaderDropzone"] > div,
+[data-testid="stFileUploaderDropzone"] > div:not([data-testid="stFileUploaderDropzoneInstructions"]):not([data-testid="stFileDropzoneInstructions"]),
 [data-testid="stFileUploaderDropzone"] > section {
   box-sizing:border-box !important;
   width:100% !important;
@@ -462,7 +468,7 @@ div.stDownloadButton > button[kind="secondary"]:hover {
   left:50% !important;
   right:auto !important;
   top:auto !important;
-  bottom:16px !important;
+  bottom:12px !important;
   transform:translateX(-50%) !important;
   z-index:2 !important;
   box-sizing:border-box !important;
@@ -474,8 +480,8 @@ div.stDownloadButton > button[kind="secondary"]:hover {
 }
 @media (max-width:520px) {
   [data-testid="stFileUploaderDropzone"] {
-    min-height:215px !important;
-    padding:15px 11px 79px !important;
+    min-height:176px !important;
+    padding:14px 11px 75px !important;
   }
   [data-testid="stFileUploaderDropzone"]::after {
     font-size:12px !important;
