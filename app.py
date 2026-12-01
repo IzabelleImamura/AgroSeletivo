@@ -34,654 +34,224 @@ MAX_PIXELS = 12_000_000
 
 
 # ==========================================
-# 2. IDENTIDADE VISUAL
+# 2. IDENTIDADE VISUAL — TEMA CLARO
 # ==========================================
 
+# Toda a personalizacao visual fica isolada do codigo de inferencia.
+# O upload continua sendo o componente nativo e acessivel do Streamlit.
 st.html("""
 <style>
-
-/* ==========================================
-   2.1. ESTRUTURA PRINCIPAL
-   ========================================== */
-
-[data-testid="stAppViewContainer"] {
-    background: #F6F8F5;
-    color: #183C2D;
-}
-
-[data-testid="stHeader"] {
-    background: #F6F8F5;
-}
-
-.block-container {
-    max-width: 1240px !important;
-    padding-top: 3.2rem !important;
-    padding-bottom: 2rem !important;
-}
-
-
-/* ==========================================
-   2.2. CABECALHO
-   ========================================== */
-
-.agro-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-
-    padding-bottom: 22px;
-    margin-bottom: 26px;
-
-    border-bottom: 1px solid #DFE8E0;
-}
-
-.agro-brand {
-    color: #183C2D;
-    font-size: 25px;
-    font-weight: 750;
-    letter-spacing: -0.9px;
-}
-
-.agro-brand span {
-    color: #2A8050;
-}
-
-.agro-header-description {
-    color: #61786B;
-    font-size: 12px;
-}
-
-
-/* ==========================================
-   2.3. TITULOS E DESCRICOES
-   ========================================== */
-
-.agro-title {
-    color: #183C2D;
-    font-size: 23px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-    line-height: 1.3;
-}
-
-.agro-description {
-    color: #61786B;
-    font-size: 13px;
-    line-height: 1.6;
-
-    margin-top: 6px;
-    margin-bottom: 18px;
-}
-
-
-/* ==========================================
-   2.4. CAIXA EXTERNA DE ENVIO
-   ========================================== */
-
-[data-testid="stVerticalBlockBorderWrapper"] {
-    background: #FFFFFF;
-    border: 1px solid #DCE6DF !important;
-    border-radius: 8px !important;
-}
-
-
-/* ==========================================
-   2.5. UPLOAD INTEGRADO
-   ========================================== */
-
-/* Remover a segunda borda do upload */
-[data-testid="stFileUploaderDropzone"] {
-    display: flex !important;
-    align-items: center !important;
-
-    gap: 12px !important;
-    min-height: 52px !important;
-    padding: 2px 0 !important;
-
-    background: transparent !important;
-    border: none !important;
-    border-radius: 6px !important;
-}
-
-/* Ocultar as instrucoes padrao */
-[data-testid="stFileUploaderDropzoneInstructions"] {
-    display: none !important;
-}
-
-/* Icone de fotografia */
-[data-testid="stFileUploaderDropzone"]::before {
-    content: "";
-
-    order: 0;
-    flex: 0 0 38px;
-
-    width: 38px;
-    height: 38px;
-    border-radius: 6px;
-
-    background-color: #E6F1E8;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 21px 21px;
-
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b7d5bd' stroke-width='1.6'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Ccircle cx='9' cy='9' r='1.6'/%3E%3Cpath d='m5 18 5-6 3 3 2-2 4 5'/%3E%3C/svg%3E");
-
-    pointer-events: none;
-}
-
-/* Texto da caixa */
-[data-testid="stFileUploaderDropzone"]::after {
-    content: "Selecionar fotografia · PNG ou JPG";
-
-    order: 1;
-    flex: 1;
-
-    font-size: 12px;
-    font-weight: 500;
-    color: #245C39;
-
-    pointer-events: none;
-}
-
-/* Posicionar o seletor nativo a direita */
-[data-testid="stFileUploaderDropzone"] > div {
-    order: 2;
-    margin-left: auto;
-}
-
-/* Botao nativo para selecionar arquivo */
-[data-testid="stFileUploaderDropzone"] button {
-    background: #EFF6F0 !important;
-    color: #245C39 !important;
-
-    border: 1px solid #C8D8CB !important;
-    border-radius: 6px !important;
-
-    min-height: 38px !important;
-    padding: 7px 14px !important;
-
-    font-size: 12px !important;
-    font-weight: 600 !important;
-}
-
-[data-testid="stFileUploaderDropzone"] button:hover {
-    background: #E4F1E7 !important;
-    border-color: #2A8050 !important;
-}
-
-
-/* Ocultar apenas o botao de adicionar mais arquivos */
-[data-testid="stFileUploader"] button[aria-label="Add files"] {
-    display: none !important;
-}
-
-
-/* ==========================================
-   2.6. INFORMACOES DA FOTOGRAFIA
-   ========================================== */
-
-.agro-file-name {
-    color: #183C2D;
-    font-size: 13px;
-    font-weight: 650;
-
-    overflow-wrap: anywhere;
-}
-
-.agro-file-details {
-    color: #6B7F71;
-    font-size: 11px;
-    margin-top: 4px;
-}
-
-
-/* ==========================================
-   2.7. STATUS DA ANALISE
-   ========================================== */
-
-.agro-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-
-    color: #287A4C;
-    font-size: 12px;
-    font-weight: 600;
-
-    white-space: nowrap;
-}
-
-.agro-status-dot {
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-
-    background: #2E9360;
-    border-radius: 50%;
-}
-
-
-/* ==========================================
-   2.8. BOTOES PRINCIPAIS
-   ========================================== */
-
-div.stButton > button[kind="primary"] {
-    background: #245C39;
-    border: 1px solid #245C39;
-    color: #FFFFFF;
-
-    border-radius: 6px;
-    font-weight: 650;
-    min-height: 42px;
-}
-
-div.stButton > button[kind="primary"]:hover {
-    background: #30774D;
-    border-color: #30774D;
-    color: #FFFFFF;
-}
-
-div.stButton > button[kind="secondary"] {
-    background: transparent;
-    color: #245C39;
-
-    border: 1px solid #C8D8CB;
-    border-radius: 6px;
-
-    min-height: 42px;
-}
-
-div.stButton > button[kind="secondary"]:hover {
-    background: #EFF6F0;
-    color: #183C2D;
-    border-color: #6A9E7E;
-}
-
-
-/* ==========================================
-   2.9. BOTOES DE DOWNLOAD
-   ========================================== */
-
-div.stDownloadButton > button {
-    background: transparent;
-    color: #245C39;
-
-    border: 1px solid #C8D8CB;
-    border-radius: 6px;
-
-    min-height: 42px;
-}
-
-div.stDownloadButton > button:hover {
-    background: #EFF6F0;
-    color: #183C2D;
-    border-color: #6A9E7E;
-}
-
-
-/* ==========================================
-   2.10. RESULTADOS
-   ========================================== */
-
-.agro-results-heading {
-    border-top: 1px solid #DFE8E0;
-
-    padding-top: 18px;
-    margin-top: 20px;
-    margin-bottom: 12px;
-}
-
-.agro-results-title {
-    color: #183C2D;
-    font-size: 19px;
-    font-weight: 700;
-    letter-spacing: -0.3px;
-}
-
-.agro-image-title {
-    color: #183C2D;
-    font-size: 13px;
-    font-weight: 650;
-    margin-top: 9px;
-}
-
-.agro-image-caption {
-    color: #697D71;
-    font-size: 11px;
-    margin-top: 4px;
-}
-
-[data-testid="stImage"] img {
-    border-radius: 6px;
-}
-
-
-/* ==========================================
-   2.11. LEGENDA
-   ========================================== */
-
-.agro-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-
-    margin-top: 20px;
-    margin-bottom: 16px;
-
-    color: #5E7567;
-    font-size: 12px;
-}
-
-.agro-legend-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-}
-
-.agro-legend-dot {
-    display: inline-block;
-
-    width: 10px;
-    height: 10px;
-
-    border-radius: 2px;
-}
-
-
-/* ==========================================
-   2.12. RODAPE
-   ========================================== */
-
-.agro-footer {
-    margin-top: 28px;
-    padding-top: 17px;
-
-    border-top: 1px solid #DFE8E0;
-
-    color: #718678;
-    font-size: 11px;
-    line-height: 1.7;
-}
-
-
-/* ==========================================
-   2.13. RESPONSIVIDADE
-   ========================================== */
-
-
-@media (max-width: 650px) {
-
-    /* 1. Espacamento geral */
-    .block-container {
-        padding-top: 5rem !important;
-        padding-left: 1rem !important;
-        padding-right: 1rem !important;
-        padding-bottom: 1.5rem !important;
-    }
-
-    /* 2. Cabecalho */
-    .agro-header {
-        padding-bottom: 16px;
-        margin-bottom: 18px;
-    }
-
-    .agro-brand {
-        font-size: 21px;
-        line-height: 1.4;
-        overflow: visible;
-    }
-
-    .agro-header-description {
-        display: none;
-    }
-
-    /* 3. Titulo da pagina */
-    .agro-title {
-        font-size: 20px;
-        line-height: 1.4;
-        overflow: visible;
-    }
-
-    .agro-description {
-        font-size: 12px;
-        line-height: 1.6;
-        margin-bottom: 14px;
-    }
-
-    /* 4. Upload compacto */
-    [data-testid="stFileUploaderDropzone"] {
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: center !important;
-        justify-content: flex-start !important;
-        gap: 10px !important;
-        min-height: 48px !important;
-        padding: 4px !important;
-        border: none !important;
-        background: transparent !important;
-    }
-
-    /* Esconder elementos nativos desnecessarios */
-    [data-testid="stFileUploaderDropzone"] svg,
-    [data-testid="stFileUploaderDropzoneInstructions"] {
-        display: none !important;
-    }
-
-    /* Icone personalizado */
-    [data-testid="stFileUploaderDropzone"]::before {
-        flex: 0 0 36px;
-        width: 36px;
-        height: 36px;
-    }
-
-    /* Texto compacto */
-    [data-testid="stFileUploaderDropzone"]::after {
-        content: "Selecionar fotografia";
-        font-size: 11px;
-        min-width: 0;
-    }
-
-    /* Botao nativo */
-    [data-testid="stFileUploaderDropzone"] button {
-        min-height: 36px !important;
-        padding: 6px 10px !important;
-        font-size: 11px !important;
-        white-space: nowrap;
-    }
-
-    /* 5. Legenda */
-    .agro-legend {
-        gap: 12px;
-    }
-}
-
-
-
-/* Aparencia clara consistente com os componentes nativos do Streamlit */
 :root {
-    color-scheme: light;
+  color-scheme: light;
+  --agro-green: #245C39;
+  --agro-deep: #163A27;
+  --agro-muted: #667B6C;
+  --agro-border: #DAE7DC;
+  --agro-bg: #F6F9F6;
 }
 [data-testid="stAppViewContainer"] {
-    background: #F6F8F5;
-    color: #183C2D;
+  background: radial-gradient(ellipse 100% 380px at 50% 0%, #EDF5EE 0%, #F6F9F6 78%);
+  color: var(--agro-deep);
 }
-[data-testid="stHeader"] {
-    background: rgba(246,248,245,0.94);
+[data-testid="stHeader"] { background: rgba(246,249,246,0.92); }
+.block-container {
+  max-width: 1120px !important;
+  padding-top: 2.6rem !important;
+  padding-bottom: 2.5rem !important;
 }
+
+/* CABECALHO E APRESENTACAO */
+.agro-topbar {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:20px; padding:4px 0 23px; border-bottom:1px solid #DFE9E1;
+  margin-bottom:43px;
+}
+.agro-identity { display:flex; align-items:center; gap:12px; min-width:0; }
+.agro-logo {
+  display:flex; justify-content:center; align-items:center;
+  width:48px; height:48px; border-radius:15px;
+  background: #DDEDE1; color:#245C39; flex:0 0 auto;
+}
+.agro-logo svg { width:27px; height:27px; }
+.agro-brand { font-size:25px; font-weight:780; color:#163A27; letter-spacing:-.8px; line-height:1.1; }
+.agro-brand span { color:#288451; }
+.agro-brand-sub { font-size:11px; color:#7A8D7D; margin-top:5px; }
+.agro-badge {
+  display:inline-flex; align-items:center; background:#EAF4EB;
+  border:1px solid #C9DDCE; border-radius:999px;
+  color:#245C39; font-size:10px; font-weight:750;
+  letter-spacing:.06em; padding:8px 12px; white-space:nowrap;
+}
+.agro-hero { margin-bottom:29px; }
+.agro-eyebrow {
+  display:flex; align-items:center; gap:8px;
+  color:#347850; text-transform:uppercase; font-size:11px;
+  letter-spacing:.1em; font-weight:780; margin-bottom:12px;
+}
+.agro-eyebrow-dot { width:7px; height:7px; border-radius:100%; background:#4AAB70; }
+.agro-hero h1 {
+  color:#163A27; font-weight:790; letter-spacing:-1.1px;
+  font-size:clamp(28px,3.25vw,41px); line-height:1.14;
+  margin:0 0 12px; max-width:860px;
+}
+.agro-hero h1 span { color:#2A8652; }
+.agro-hero p { color:#667B6C; font-size:15px; line-height:1.65; max-width:820px; margin:0; }
+
+/* PAINEIS E BOTOES */
 [data-testid="stVerticalBlockBorderWrapper"] {
-    box-shadow: 0 6px 24px rgba(21,62,38,0.055);
-    border-radius: 16px !important;
-    padding: 0.25rem;
+  background:#FFFFFF;
+  border:1px solid #DBE6DC !important;
+  border-radius:19px !important;
+  box-shadow:0 8px 28px rgba(26,67,42,.055);
 }
-.agro-header { border-bottom-color: #DFE8E0; }
-.agro-brand { font-size: 29px; letter-spacing: -1px; }
-.agro-title { font-size: clamp(23px,2.4vw,33px); line-height: 1.24; }
-.agro-results-title { font-size: 23px; }
-.agro-description { font-size: 14px; color: #60766A; }
-.agro-header-description { font-size: 13px; }
-.agro-file-name { color: #183C2D; }
-.agro-file-details, .agro-image-caption { color: #61786B; }
-.agro-image-title { font-size: 15px; color: #183C2D; }
-.agro-status { color: #237247; }
-.agro-legend { color: #425F4C; }
-.agro-footer { color: #61786B; }
-[data-testid="stFileUploaderDropzone"]::before { background-color:#E6F1E8; }
-[data-testid="stFileUploaderDropzone"]::after { color:#245C39; font-size:13px; }
+.agro-panel-heading { display:flex; gap:14px; align-items:center; margin-bottom:15px; }
+.agro-panel-icon {
+  width:44px; height:44px; display:flex; align-items:center; justify-content:center;
+  background:#EBF5ED; color:#245C39; border-radius:13px; flex:0 0 44px;
+}
+.agro-panel-icon svg { width:23px; height:23px; }
+.agro-panel-heading h2 { color:#193E2A; font-size:17px; font-weight:740; margin:0 0 4px; letter-spacing:-.2px; }
+.agro-panel-heading p { color:#768A7A; font-size:12px; margin:0; }
+.agro-upload-help {
+  display:flex; align-items:center; gap:7px;
+  font-size:11px; color:#798D7C; margin-top:12px;
+}
+[data-testid="stFileUploaderDropzone"] {
+  display:flex !important; justify-content:center !important; align-items:center !important;
+  background:#F8FBF8 !important;
+  border:1.5px dashed #B5D4BD !important;
+  border-radius:14px !important;
+  min-height:142px !important; padding:20px !important;
+  transition:background .15s ease,border-color .15s ease;
+}
+[data-testid="stFileUploaderDropzone"]:hover,
+[data-testid="stFileUploaderDropzone"]:focus-within {
+  background:#F0F8F1 !important;
+  border-color:#4A9567 !important;
+}
+[data-testid="stFileUploaderDropzoneInstructions"],
+[data-testid="stFileUploaderDropzone"] > svg { display:none !important; }
+[data-testid="stFileUploaderDropzone"] > div {
+  width:100%; margin:0 !important; display:flex;
+  align-items:center; justify-content:center;
+}
+[data-testid="stFileUploaderDropzone"] button {
+  position:relative;
+  min-width:176px; min-height:46px !important;
+  background:#245C39 !important; border:1px solid #245C39 !important;
+  border-radius:11px !important; color:transparent !important;
+  font-size:0 !important; padding:10px 16px !important;
+  box-shadow:0 4px 12px rgba(36,92,57,.13);
+}
+[data-testid="stFileUploaderDropzone"] button *,
+[data-testid="stFileUploaderDropzone"] button svg {
+  color:transparent !important; font-size:0 !important;
+  fill:transparent !important; display:none !important;
+}
+[data-testid="stFileUploaderDropzone"] button::after {
+  content:"Selecionar imagem";
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  color:#FFFFFF !important; font-size:13px !important;
+  font-weight:720; pointer-events:none;
+}
+[data-testid="stFileUploaderDropzone"] button:hover { background:#1D4E30 !important; border-color:#1D4E30 !important; }
+[data-testid="stFileUploader"] button[aria-label="Add files"] { display:none !important; }
+[data-testid="stFileUploader"] [data-testid="stFileUploaderFile"] { color:#245C39; }
 div.stButton > button[kind="primary"] {
-   background:#245C39; border-color:#245C39; color:#FFFFFF;
-   border-radius:10px; min-height:44px;
+  background:#245C39 !important; border:1px solid #245C39 !important;
+  color:#FFFFFF !important; font-weight:670;
+  border-radius:10px; min-height:45px;
 }
-div.stButton > button[kind="primary"]:hover {
-   background:#1D4C31; border-color:#1D4C31; color:#FFFFFF;
-}
+div.stButton > button[kind="primary"]:hover { background:#1D4E30 !important; border-color:#1D4E30 !important; color:#FFFFFF !important; }
 div.stButton > button[kind="secondary"],
 div.stDownloadButton > button {
-   background:#FFFFFF; color:#245C39; border:1px solid #CADBCF;
-   border-radius:10px;
+  background:#FFFFFF !important; color:#245C39 !important;
+  border:1px solid #CBDDCE !important; border-radius:10px;
+  min-height:45px; font-weight:620;
 }
 div.stButton > button[kind="secondary"]:hover,
 div.stDownloadButton > button:hover {
-   background:#EAF3EC; color:#183C2D; border-color:#80B397;
+  background:#ECF6ED !important; border-color:#7DAD8D !important; color:#193E2A !important;
 }
-[data-testid="stImage"] img { border-radius:12px; }
-@media (max-width: 650px) {
-  .block-container { padding-top: 3rem !important; }
-  .agro-title { font-size: 24px; }
-  .agro-brand { font-size: 24px; }
-  .agro-results-title { font-size: 21px; }
-  .agro-description { font-size: 13px; }
-  .agro-image-title { font-size: 14px; }
-  [data-testid="stVerticalBlockBorderWrapper"] { padding: 0 !important; }
+div.stButton > button:focus-visible,
+div.stDownloadButton > button:focus-visible {
+  outline:2px solid #4A9567; outline-offset:3px;
 }
+.agro-file-name { color:#183D2A; font-size:14px; font-weight:750; overflow-wrap:anywhere; }
+.agro-file-details { color:#819182; font-size:12px; margin-top:5px; }
+.agro-status {
+  display:inline-flex; align-items:center; gap:7px;
+  color:#277B4A; font-size:12px; font-weight:700; white-space:nowrap;
+}
+.agro-status-dot { background:#31A867; border-radius:50%; width:8px; height:8px; }
 
-/* ==========================================
-   REFINAMENTO DE INTERFACE | DEZ 2026
-   ========================================== */
-.agro-header-description {
-    display:flex;
-    align-items:center;
-    gap:14px;
-    flex-wrap:wrap;
-    justify-content:flex-end;
-    color:#60766A;
+/* EXPLICACAO DA JORNADA (APENAS ESTADO VAZIO) */
+.agro-how { margin-top:25px; }
+.agro-how-header { font-size:12px; letter-spacing:.08em; color:#8A9B8D; font-weight:750; text-transform:uppercase; margin-bottom:12px; }
+.agro-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.agro-step {
+  display:flex; align-items:flex-start; gap:12px;
+  background:#FFFFFF; border:1px solid #E2EBE3;
+  border-radius:14px; padding:17px 15px;
 }
-.agro-header-pill {
-    display:inline-flex;
-    align-items:center;
-    padding:7px 11px;
-    border-radius:999px;
-    border:1px solid #C6DDCE;
-    background:#EAF5ED;
-    color:#245C39;
-    font-size:10px;
-    font-weight:750;
-    letter-spacing:0.05em;
+.agro-step-number {
+  flex:0 0 27px; height:27px; width:27px;
+  display:flex; justify-content:center; align-items:center;
+  color:#276B43; border-radius:9px; background:#EAF5EB; font-size:12px; font-weight:770;
 }
-.agro-header { margin-bottom:34px; }
-.agro-title { max-width:780px; font-weight:760; }
-.agro-description { max-width:830px; line-height:1.6; }
-.agro-results-intro {
-    font-size:12px;
-    color:#758679;
-    margin:0 0 14px;
+.agro-step strong { display:block; color:#254B33; font-size:13px; margin-bottom:5px; }
+.agro-step span { display:block; color:#798C7E; font-size:11px; line-height:1.5; }
+
+/* RESULTADOS EM CARTOES */
+.agro-results-heading {
+  display:flex; justify-content:space-between; align-items:end;
+  border-top:1px solid #DFE9E1; padding-top:27px;
+  margin-top:31px; margin-bottom:17px; gap:12px;
 }
-[data-testid="stFileUploaderDropzone"]::before {
-    flex-basis:44px;
-    width:44px;
-    height:44px;
-    border-radius:12px;
-    background-color:#EAF5ED;
-}
-[data-testid="stFileUploaderDropzone"]::after {
-    content:"PNG ou JPG · Escolha uma fotografia para começar";
-    color:#64786C;
-    font-size:12px;
-    font-weight:450;
-    order:2;
-}
-[data-testid="stFileUploaderDropzone"] > div {
-    order:1;
-    margin-left:0;
-}
-[data-testid="stFileUploaderDropzone"] button {
-    font-size:0 !important;
-    background:#FFFFFF !important;
-    border:1px solid #BCD5C4 !important;
-    color:#245C39 !important;
-    border-radius:10px !important;
-    min-height:42px !important;
-    padding:8px 14px !important;
-}
-[data-testid="stFileUploaderDropzone"] button::after {
-    content:"Selecionar imagem";
-    font-size:13px;
-    font-weight:650;
-}
-[data-testid="stFileUploaderDropzone"] button:hover {
-    background:#EAF5ED !important;
-    border-color:#75AA87 !important;
-}
-[data-testid="stFileUploaderDropzone"]:focus-within {
-    outline:2px solid #78A78A;
-    outline-offset:3px;
-}
-[data-testid="stAppViewContainer"] .stImage img {
-    box-shadow:0 1px 2px rgba(23,64,40,0.08);
-}
-/* Cartões apenas para a linha de três resultados;
-   :has permite distinguir esta linha do seletor do arquivo. */
-[data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]:nth-child(3))
-  > [data-testid="stColumn"]:has([data-testid="stImage"]) {
-    background:#FFFFFF;
-    border:1px solid #DCE8DE;
-    border-radius:16px;
-    padding:12px 12px 14px;
-    box-shadow:0 4px 18px rgba(21,62,38,0.045);
-    min-width:0;
-}
-[data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]:nth-child(3))
-  > [data-testid="stColumn"]:has([data-testid="stImage"]) img {
-    border-radius:10px !important;
-}
-[data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]:nth-child(3))
-  > [data-testid="stColumn"] .agro-image-title { margin-top:4px; }
+.agro-results-title { font-size:24px; font-weight:780; color:#163A27; letter-spacing:-.6px; }
+.agro-results-sub { color:#748676; font-size:13px; margin-top:5px; line-height:1.5; }
+.agro-image-title { color:#1C472E; font-size:15px; font-weight:740; margin:0; }
+.agro-image-caption { color:#809183; font-size:11px; margin:4px 0 12px; }
+[data-testid="stImage"] img { border-radius:11px; }
 .agro-legend {
-    margin-top:14px;
-    padding:10px 14px;
-    background:#F0F6F1;
-    border:1px solid #DBEBDD;
-    width:fit-content;
-    border-radius:10px;
+  margin:17px 0 15px; display:flex; align-items:center; flex-wrap:wrap;
+  gap:18px; padding:11px 15px; border-radius:12px;
+  background:#EDF6EF; border:1px solid #D9EADD;
+  width:fit-content; color:#526957; font-size:12px;
 }
-.agro-footer { margin-top:34px; }
-@media (max-width:650px) {
-    .agro-header { gap:10px; margin-bottom:22px; }
-    .agro-header-description { justify-content:flex-start; }
-    .agro-header-description .agro-header-pill { font-size:9px; }
-    [data-testid="stFileUploaderDropzone"] {
-        flex-wrap:wrap !important;
-        gap:9px !important;
-    }
-    [data-testid="stFileUploaderDropzone"]::after {
-        content:"PNG ou JPG";
-        font-size:11px;
-        order:2;
-    }
-    [data-testid="stFileUploaderDropzone"] button::after {
-        content:"Selecionar imagem";
-        font-size:11px;
-    }
-    [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]:nth-child(3))
-      > [data-testid="stColumn"]:has([data-testid="stImage"]) {
-        padding:10px 10px 13px;
-        border-radius:13px;
-    }
-    .agro-results-intro { font-size:11px; }
+.agro-legend-item { display:inline-flex; align-items:center; gap:7px; }
+.agro-legend-dot { display:inline-block; width:11px; height:11px; border-radius:3px; }
+.agro-footer {
+  padding-top:20px; margin-top:38px; border-top:1px solid #DFE9E1;
+  font-size:11px; line-height:1.75; color:#829283;
+}
+@media (max-width:800px) {
+  .block-container { padding-top:2.5rem !important; padding-left:1.1rem !important; padding-right:1.1rem !important; }
+  .agro-topbar { margin-bottom:29px; }
+  .agro-hero h1 { font-size:30px; }
+  .agro-steps { grid-template-columns:1fr; gap:9px; }
+  .agro-step { padding:14px; }
+  .agro-results-heading { margin-top:24px; }
+}
+@media (max-width:520px) {
+  .block-container { padding-top:2rem !important; padding-left:1rem !important; padding-right:1rem !important; }
+  .agro-topbar { gap:8px; align-items:flex-start; }
+  .agro-logo { width:41px; height:41px; border-radius:12px; }
+  .agro-logo svg { width:23px; height:23px; }
+  .agro-brand { font-size:21px; }
+  .agro-brand-sub { font-size:10px; }
+  .agro-badge { padding:6px 8px; font-size:9px; }
+  .agro-hero { margin-bottom:22px; }
+  .agro-hero h1 { font-size:26px; }
+  .agro-hero p { font-size:13px; }
+  .agro-panel-heading h2 { font-size:15px; }
+  [data-testid="stFileUploaderDropzone"] { min-height:124px !important; }
+  .agro-results-title { font-size:22px; }
+  .agro-legend { gap:12px; }
 }
 </style>
 """)
-
 
 # ==========================================
 # 3. GERENCIAMENTO DA APLICACAO
@@ -974,40 +544,38 @@ def imagem_para_png(imagem):
 
 
 # ==========================================
-# 8. CABECALHO DO AGROSELETIVO
+# 8. CABECALHO E HERO
 # ==========================================
 
 st.html("""
-<div class="agro-header">
-
-    <div class="agro-brand">
-        Agro<span>Seletivo</span>
+<div class="agro-topbar">
+  <div class="agro-identity">
+    <div class="agro-logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 21V11"/>
+        <path d="M12 13C6 13 4 9 4 4c5 0 8 2 8 9Z"/>
+        <path d="M12 15c0-6 3-9 8-9 0 5-2 9-8 9Z"/>
+        <path d="M6 21h12"/>
+      </svg>
     </div>
-
-    <div class="agro-header-description">
-        <span class="agro-header-pill">PROVA DE CONCEITO</span>
-        <span>Visão computacional para agricultura</span>
+    <div>
+      <div class="agro-brand">Agro<span>Seletivo</span></div>
+      <div class="agro-brand-sub">Inteligência artificial aplicada à agricultura</div>
     </div>
+  </div>
+  <div class="agro-badge">PROVA DE CONCEITO</div>
+</div>
 
+<div class="agro-hero">
+  <div class="agro-eyebrow">
+    <span class="agro-eyebrow-dot"></span> SEGMENTAÇÃO SEMÂNTICA
+  </div>
+  <h1>Visualize regiões de <span>plantas daninhas</span> com IA</h1>
+  <p>Envie uma fotografia de uma lavoura de beterraba e veja como o modelo
+  classifica cada pixel em solo, cultivo ou possíveis plantas daninhas.</p>
 </div>
 """)
-
-
-# ==========================================
-# 9. AREA DE ENVIO
-# ==========================================
-
-st.html("""
-<div class="agro-title">
-    Análise de plantas daninhas
-</div>
-
-<div class="agro-description">
-    Envie uma fotografia de lavoura de beterraba e visualize as regiões
-    classificadas como solo, cultivo ou possíveis plantas daninhas.
-</div>
-""")
-
 
 # ==========================================
 # 9.1. ESTADO INICIAL: SELECIONAR IMAGEM
@@ -1020,46 +588,62 @@ analisar = False
 
 if foto_atual is None:
 
-    # Upload e botao dentro da mesma caixa
+    # O proprio upload nativo fornece a interacao de selecionar/arrastar arquivo.
+    # Nao exibimos botao Analisar antes de existir uma imagem valida.
     with st.container(border=True):
 
-        coluna_upload, coluna_botao = st.columns(
-            [5.8, 1.6],
-            gap="small",
-            vertical_alignment="center"
+        st.html("""
+        <div class="agro-panel-heading">
+          <div class="agro-panel-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3"/>
+              <circle cx="8.5" cy="8.5" r="1.6"/>
+              <path d="m4 17 5-5 3.4 3.4 2.6-2.6 5 5"/>
+            </svg>
+          </div>
+          <div>
+            <h2>Selecione uma fotografia</h2>
+            <p>Arraste uma imagem para a área abaixo ou clique no botão.</p>
+          </div>
+        </div>
+        """)
+
+        arquivo = st.file_uploader(
+            "Fotografia para análise",
+            type=["png", "jpg", "jpeg"],
+            label_visibility="collapsed",
+            key=f"upload_{st.session_state['versao_upload']}"
         )
 
-        # ==================================
-        # SELECIONAR ARQUIVO
-        # ==================================
+        st.html("""
+        <div class="agro-upload-help">
+          Formatos aceitos: PNG, JPG ou JPEG
+        </div>
+        """)
 
-        with coluna_upload:
-
-            
-            arquivo = st.file_uploader(
-                "Escolher fotografia para análise",
-                type=["png", "jpg", "jpeg"],
-                label_visibility="collapsed",
-                key=(
-                    f"upload_"
-                    f"{st.session_state['versao_upload']}"
-                )
-            )
-
-
-        # ==================================
-        # BOTAO NA MESMA CAIXA
-        # ==================================
-
-        with coluna_botao:
-
-            st.button(
-                "Analisar imagem",
-                type="primary",
-                disabled=True,
-                use_container_width=True,
-                key="analisar_sem_foto"
-            )
+    st.html("""
+    <div class="agro-how">
+      <div class="agro-how-header">Como funciona</div>
+      <div class="agro-steps">
+        <div class="agro-step">
+          <div class="agro-step-number">01</div>
+          <div><strong>Envie uma fotografia</strong>
+            <span>Escolha uma imagem de uma lavoura de beterraba.</span></div>
+        </div>
+        <div class="agro-step">
+          <div class="agro-step-number">02</div>
+          <div><strong>Analise com a IA</strong>
+            <span>A U-Net processa a imagem e classifica os pixels.</span></div>
+        </div>
+        <div class="agro-step">
+          <div class="agro-step-number">03</div>
+          <div><strong>Explore os resultados</strong>
+            <span>Visualize a máscara, a sobreposição e faça o download.</span></div>
+        </div>
+      </div>
+    </div>
+    """)
 
     # ======================================
     # VALIDAR A FOTOGRAFIA ENVIADA
@@ -1119,8 +703,25 @@ else:
         foto_atual["dados"]
     )
 
-    # Uma unica caixa externa para tudo
+    # Cartao com nome, miniatura, status e controles da fotografia.
     with st.container(border=True):
+
+        st.html("""
+        <div class="agro-panel-heading">
+          <div class="agro-panel-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3"/>
+              <path d="m7 12 3 3 7-7"/>
+            </svg>
+          </div>
+          <div>
+            <h2>Fotografia selecionada</h2>
+            <p>Confira o arquivo e visualize o resultado da análise.</p>
+          </div>
+        </div>
+        """)
+
 
         coluna_arquivo, coluna_controles = st.columns(
             [5.5, 3.2],
@@ -1299,141 +900,58 @@ else:
 
         st.html("""
         <div class="agro-results-heading">
-
-            <div class="agro-results-title">
-                Resultado da análise
+          <div>
+            <div class="agro-eyebrow"><span class="agro-eyebrow-dot"></span>
+              RESULTADO
             </div>
-
-            <div class="agro-description"
-                 style="margin-bottom:0">
-
-                Visualizações produzidas pelo
-                modelo a partir da fotografia.
-
+            <div class="agro-results-title">Resultado da análise</div>
+            <div class="agro-results-sub">
+              Compare as três visualizações geradas para a mesma fotografia.
             </div>
-
+          </div>
+          <div class="agro-badge">ANÁLISE CONCLUÍDA</div>
         </div>
         """)
 
-        # ==================================
-        # 11.1. TRES VISUALIZACOES
-        # ==================================
-
-        st.html("""
-        <div class="agro-results-intro">
-            Compare a imagem original com a máscara prevista e a sobreposição.
-        </div>
-        """)
-
-        coluna1, coluna2, coluna3 = st.columns(
-            3,
-            gap="medium"
-        )
-
-        # ------------------------------
-        # FOTOGRAFIA ORIGINAL
-        # ------------------------------
+        coluna1, coluna2, coluna3 = st.columns(3, gap="medium")
 
         with coluna1:
-
-            st.image(
-                fotografia,
-                use_container_width=True
-            )
-
-            st.html("""
-            <div class="agro-image-title">
-                Original
-            </div>
-
-            <div class="agro-image-caption">
-                Fotografia enviada
-            </div>
-            """)
-
-        # ------------------------------
-        # MASCARA PREVISTA
-        # ------------------------------
+            with st.container(border=True):
+                st.html("""
+                <div class="agro-image-title">Fotografia original</div>
+                <div class="agro-image-caption">Imagem enviada para análise</div>
+                """)
+                st.image(fotografia, use_container_width=True)
 
         with coluna2:
-
-            st.image(
-                resultado["mascara"],
-                use_container_width=True
-            )
-
-            st.html("""
-            <div class="agro-image-title">
-                Máscara prevista
-            </div>
-
-            <div class="agro-image-caption">
-                Classificação por pixel
-            </div>
-            """)
-
-        # ------------------------------
-        # SOBREPOSICAO
-        # ------------------------------
+            with st.container(border=True):
+                st.html("""
+                <div class="agro-image-title">Máscara prevista</div>
+                <div class="agro-image-caption">Classificação por pixel</div>
+                """)
+                st.image(resultado["mascara"], use_container_width=True)
 
         with coluna3:
-
-            st.image(
-                resultado["sobreposicao"],
-                use_container_width=True
-            )
-
-            st.html("""
-            <div class="agro-image-title">
-                Sobreposição
-            </div>
-
-            <div class="agro-image-caption">
-                Regiões destacadas sobre a fotografia
-            </div>
-            """)
-
-
-        # ==================================
-        # 11.2. LEGENDA DAS CLASSES
-        # ==================================
+            with st.container(border=True):
+                st.html("""
+                <div class="agro-image-title">Sobreposição</div>
+                <div class="agro-image-caption">Regiões destacadas na fotografia</div>
+                """)
+                st.image(resultado["sobreposicao"], use_container_width=True)
 
         st.html("""
         <div class="agro-legend">
-
-            <div class="agro-legend-item">
-
-                <span class="agro-legend-dot"
-                      style="background:#36c477">
-                </span>
-
-                Cultivo
-
-            </div>
-
-            <div class="agro-legend-item">
-
-                <span class="agro-legend-dot"
-                      style="background:#ed6868">
-                </span>
-
-                Daninhas
-
-            </div>
-
-            <div class="agro-legend-item">
-
-                <span class="agro-legend-dot"
-                      style="background:#535954">
-                </span>
-
-                Solo
-
-            </div>
-
+          <div class="agro-legend-item">
+            <span class="agro-legend-dot" style="background:#20B65A"></span>Cultivo
+          </div>
+          <div class="agro-legend-item">
+            <span class="agro-legend-dot" style="background:#F04444"></span>Plantas daninhas
+          </div>
+          <div class="agro-legend-item">
+            <span class="agro-legend-dot" style="background:#404040"></span>Solo
+          </div>
         </div>
         """)
-
 
         # ==================================
         # 11.3. DOWNLOAD DOS RESULTADOS
@@ -1487,22 +1005,17 @@ else:
             )
 
 
+
 # ==========================================
 # 12. RODAPE
 # ==========================================
 
 st.html("""
 <div class="agro-footer">
-
-    AgroSeletivo · Modelo de segmentação
-    U-Net com MobileNetV2, treinado no PhenoBench.
-
-    <div style="margin-top:4px">
-
-        O desempenho em fotografias de
-        outras lavouras ainda não foi validado.
-
-    </div>
-
+  AgroSeletivo · U-Net com MobileNetV2 · Dados de treinamento: PhenoBench.
+  <div>
+    Protótipo acadêmico: resultados podem conter erros. O desempenho em
+    fotografias de outras lavouras ainda não foi validado.
+  </div>
 </div>
 """)
