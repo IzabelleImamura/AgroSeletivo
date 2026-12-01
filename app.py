@@ -165,8 +165,15 @@ st.html("""
   background:#F0F8F1 !important;
   border-color:#4A9567 !important;
 }
+/* Oculta a informação nativa de limite/tipos dentro da área de upload.
+   Mantém a instrução criada no CSS e "Formatos aceitos" abaixo do cartão.
+   Não esconde os detalhes de um arquivo já selecionado. */
 [data-testid="stFileUploaderDropzoneInstructions"],
-[data-testid="stFileUploaderDropzone"] > svg { display:none !important; }
+[data-testid="stFileUploaderDropzoneInstructions"] *,
+[data-testid="stFileUploaderDropzone"]:not(:has([data-testid="stFileUploaderFile"])) small,
+[data-testid="stFileUploaderDropzone"] > svg {
+  display:none !important;
+}
 /* O Streamlit pode usar div ou section como filho direto.
    Ordenamos TODOS os filhos nativos depois do texto instrutivo. */
 [data-testid="stFileUploaderDropzone"] > * {
