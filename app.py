@@ -45,17 +45,17 @@ st.html("""
    ========================================== */
 
 [data-testid="stAppViewContainer"] {
-    background: #171d1b;
-    color: #edf0ee;
+    background: #F6F8F5;
+    color: #183C2D;
 }
 
 [data-testid="stHeader"] {
-    background: #171d1b;
+    background: #F6F8F5;
 }
 
 .block-container {
-    max-width: 1160px !important;
-    padding-top: 5rem !important;
+    max-width: 1240px !important;
+    padding-top: 3.2rem !important;
     padding-bottom: 2rem !important;
 }
 
@@ -73,22 +73,22 @@ st.html("""
     padding-bottom: 22px;
     margin-bottom: 26px;
 
-    border-bottom: 1px solid #303b35;
+    border-bottom: 1px solid #DFE8E0;
 }
 
 .agro-brand {
-    color: #edf0ee;
+    color: #183C2D;
     font-size: 25px;
     font-weight: 750;
     letter-spacing: -0.9px;
 }
 
 .agro-brand span {
-    color: #78bf94;
+    color: #2A8050;
 }
 
 .agro-header-description {
-    color: #9eada4;
+    color: #61786B;
     font-size: 12px;
 }
 
@@ -98,7 +98,7 @@ st.html("""
    ========================================== */
 
 .agro-title {
-    color: #edf0ee;
+    color: #183C2D;
     font-size: 23px;
     font-weight: 700;
     letter-spacing: -0.5px;
@@ -106,7 +106,7 @@ st.html("""
 }
 
 .agro-description {
-    color: #9ca9a1;
+    color: #61786B;
     font-size: 13px;
     line-height: 1.6;
 
@@ -120,8 +120,8 @@ st.html("""
    ========================================== */
 
 [data-testid="stVerticalBlockBorderWrapper"] {
-    background: #202824;
-    border: 1px solid #38463d !important;
+    background: #FFFFFF;
+    border: 1px solid #DCE6DF !important;
     border-radius: 8px !important;
 }
 
@@ -160,7 +160,7 @@ st.html("""
     height: 38px;
     border-radius: 6px;
 
-    background-color: #34463a;
+    background-color: #E6F1E8;
     background-repeat: no-repeat;
     background-position: center;
     background-size: 21px 21px;
@@ -179,7 +179,7 @@ st.html("""
 
     font-size: 12px;
     font-weight: 500;
-    color: #dce7df;
+    color: #245C39;
 
     pointer-events: none;
 }
@@ -192,10 +192,10 @@ st.html("""
 
 /* Botao nativo para selecionar arquivo */
 [data-testid="stFileUploaderDropzone"] button {
-    background: #29382e !important;
-    color: #e4ece5 !important;
+    background: #EFF6F0 !important;
+    color: #245C39 !important;
 
-    border: 1px solid #45574b !important;
+    border: 1px solid #C8D8CB !important;
     border-radius: 6px !important;
 
     min-height: 38px !important;
@@ -206,8 +206,8 @@ st.html("""
 }
 
 [data-testid="stFileUploaderDropzone"] button:hover {
-    background: #34483a !important;
-    border-color: #78bf94 !important;
+    background: #E4F1E7 !important;
+    border-color: #2A8050 !important;
 }
 
 
@@ -222,7 +222,7 @@ st.html("""
    ========================================== */
 
 .agro-file-name {
-    color: #edf0ee;
+    color: #183C2D;
     font-size: 13px;
     font-weight: 650;
 
@@ -230,7 +230,7 @@ st.html("""
 }
 
 .agro-file-details {
-    color: #94a79a;
+    color: #6B7F71;
     font-size: 11px;
     margin-top: 4px;
 }
@@ -245,7 +245,7 @@ st.html("""
     align-items: center;
     gap: 7px;
 
-    color: #a2c5ac;
+    color: #287A4C;
     font-size: 12px;
     font-weight: 600;
 
@@ -257,7 +257,7 @@ st.html("""
     width: 7px;
     height: 7px;
 
-    background: #65bd88;
+    background: #2E9360;
     border-radius: 50%;
 }
 
@@ -267,9 +267,9 @@ st.html("""
    ========================================== */
 
 div.stButton > button[kind="primary"] {
-    background: #7ab992;
-    border: 1px solid #7ab992;
-    color: #15221a;
+    background: #245C39;
+    border: 1px solid #245C39;
+    color: #FFFFFF;
 
     border-radius: 6px;
     font-weight: 650;
@@ -277,25 +277,25 @@ div.stButton > button[kind="primary"] {
 }
 
 div.stButton > button[kind="primary"]:hover {
-    background: #95c9a5;
-    border-color: #95c9a5;
-    color: #15221a;
+    background: #30774D;
+    border-color: #30774D;
+    color: #FFFFFF;
 }
 
 div.stButton > button[kind="secondary"] {
     background: transparent;
-    color: #dce7df;
+    color: #245C39;
 
-    border: 1px solid #45574b;
+    border: 1px solid #C8D8CB;
     border-radius: 6px;
 
     min-height: 42px;
 }
 
 div.stButton > button[kind="secondary"]:hover {
-    background: #29382e;
-    color: #ffffff;
-    border-color: #76917d;
+    background: #EFF6F0;
+    color: #183C2D;
+    border-color: #6A9E7E;
 }
 
 
@@ -305,18 +305,18 @@ div.stButton > button[kind="secondary"]:hover {
 
 div.stDownloadButton > button {
     background: transparent;
-    color: #dce7df;
+    color: #245C39;
 
-    border: 1px solid #45574b;
+    border: 1px solid #C8D8CB;
     border-radius: 6px;
 
     min-height: 42px;
 }
 
 div.stDownloadButton > button:hover {
-    background: #29382e;
-    color: #ffffff;
-    border-color: #76917d;
+    background: #EFF6F0;
+    color: #183C2D;
+    border-color: #6A9E7E;
 }
 
 
@@ -325,7 +325,7 @@ div.stDownloadButton > button:hover {
    ========================================== */
 
 .agro-results-heading {
-    border-top: 1px solid #303b35;
+    border-top: 1px solid #DFE8E0;
 
     padding-top: 18px;
     margin-top: 20px;
@@ -333,21 +333,21 @@ div.stDownloadButton > button:hover {
 }
 
 .agro-results-title {
-    color: #edf0ee;
+    color: #183C2D;
     font-size: 19px;
     font-weight: 700;
     letter-spacing: -0.3px;
 }
 
 .agro-image-title {
-    color: #edf0ee;
+    color: #183C2D;
     font-size: 13px;
     font-weight: 650;
     margin-top: 9px;
 }
 
 .agro-image-caption {
-    color: #92a49a;
+    color: #697D71;
     font-size: 11px;
     margin-top: 4px;
 }
@@ -369,7 +369,7 @@ div.stDownloadButton > button:hover {
     margin-top: 20px;
     margin-bottom: 16px;
 
-    color: #bbc7be;
+    color: #5E7567;
     font-size: 12px;
 }
 
@@ -397,9 +397,9 @@ div.stDownloadButton > button:hover {
     margin-top: 28px;
     padding-top: 17px;
 
-    border-top: 1px solid #303b35;
+    border-top: 1px solid #DFE8E0;
 
-    color: #82968a;
+    color: #718678;
     font-size: 11px;
     line-height: 1.7;
 }
@@ -497,6 +497,63 @@ div.stDownloadButton > button:hover {
 }
 
 
+
+/* Aparencia clara consistente com os componentes nativos do Streamlit */
+:root {
+    color-scheme: light;
+}
+[data-testid="stAppViewContainer"] {
+    background: #F6F8F5;
+    color: #183C2D;
+}
+[data-testid="stHeader"] {
+    background: rgba(246,248,245,0.94);
+}
+[data-testid="stVerticalBlockBorderWrapper"] {
+    box-shadow: 0 6px 24px rgba(21,62,38,0.055);
+    border-radius: 16px !important;
+    padding: 0.25rem;
+}
+.agro-header { border-bottom-color: #DFE8E0; }
+.agro-brand { font-size: 29px; letter-spacing: -1px; }
+.agro-title { font-size: clamp(23px,2.4vw,33px); line-height: 1.24; }
+.agro-results-title { font-size: 23px; }
+.agro-description { font-size: 14px; color: #60766A; }
+.agro-header-description { font-size: 13px; }
+.agro-file-name { color: #183C2D; }
+.agro-file-details, .agro-image-caption { color: #61786B; }
+.agro-image-title { font-size: 15px; color: #183C2D; }
+.agro-status { color: #237247; }
+.agro-legend { color: #425F4C; }
+.agro-footer { color: #61786B; }
+[data-testid="stFileUploaderDropzone"]::before { background-color:#E6F1E8; }
+[data-testid="stFileUploaderDropzone"]::after { color:#245C39; font-size:13px; }
+div.stButton > button[kind="primary"] {
+   background:#245C39; border-color:#245C39; color:#FFFFFF;
+   border-radius:10px; min-height:44px;
+}
+div.stButton > button[kind="primary"]:hover {
+   background:#1D4C31; border-color:#1D4C31; color:#FFFFFF;
+}
+div.stButton > button[kind="secondary"],
+div.stDownloadButton > button {
+   background:#FFFFFF; color:#245C39; border:1px solid #CADBCF;
+   border-radius:10px;
+}
+div.stButton > button[kind="secondary"]:hover,
+div.stDownloadButton > button:hover {
+   background:#EAF3EC; color:#183C2D; border-color:#80B397;
+}
+[data-testid="stImage"] img { border-radius:12px; }
+@media (max-width: 650px) {
+  .block-container { padding-top: 3rem !important; }
+  .agro-title { font-size: 24px; }
+  .agro-brand { font-size: 24px; }
+  .agro-results-title { font-size: 21px; }
+  .agro-description { font-size: 13px; }
+  .agro-image-title { font-size: 14px; }
+  [data-testid="stVerticalBlockBorderWrapper"] { padding: 0 !important; }
+}
 </style>
 """)
 
