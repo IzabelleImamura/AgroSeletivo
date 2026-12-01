@@ -388,10 +388,13 @@ div.stDownloadButton > button[kind="secondary"]:hover {
   .agro-results-heading { margin-top:24px; }
 }
 @media (max-width:520px) {
-  .block-container { padding-top:4.4rem !important; padding-left:1rem !important; padding-right:1rem !important; }
+  .block-container {
+    padding-top:4.4rem !important;
+    padding-left:1rem !important;
+    padding-right:1rem !important;
+  }
   .agro-topbar { gap:8px; align-items:flex-start; }
   .agro-logo { width:41px; height:41px; border-radius:12px; }
-  .agro-logo svg { width:23px; height:23px; }
   .agro-brand { font-size:21px; }
   .agro-brand-sub { font-size:10px; }
   .agro-badge { padding:6px 8px; font-size:9px; }
@@ -399,127 +402,88 @@ div.stDownloadButton > button[kind="secondary"]:hover {
   .agro-hero h1 { font-size:26px; }
   .agro-hero p { font-size:13px; }
   .agro-panel-heading h2 { font-size:15px; }
-  [data-testid="stFileUploaderDropzone"] {
-    min-height:164px !important;
-    padding:19px 12px !important;
-    gap:8px !important;
-  }
-  [data-testid="stFileUploaderDropzone"]::after { font-size:12px; }
-
-  /* Ajuste mobile: arquivo em progresso e botão empilhados sem transbordar. */
-  [data-testid="stFileUploader"],
-  [data-testid="stFileUploaderDropzone"],
-  [data-testid="stFileUploaderDropzone"] > div,
-  [data-testid="stFileUploaderDropzone"] > section {
-    box-sizing:border-box !important;
-    min-width:0 !important;
-    max-width:100% !important;
-  }
-  [data-testid="stFileUploaderDropzone"] {
-    width:100% !important;
-    overflow:hidden !important;
-    height:auto !important;
-    min-height:178px !important;
-    padding:18px 12px !important;
-  }
-  [data-testid="stFileUploaderDropzone"] > div,
-  [data-testid="stFileUploaderDropzone"] > section {
-    width:100% !important;
-    display:flex !important;
-    flex-direction:column !important;
-    align-items:center !important;
-    justify-content:center !important;
-    gap:10px !important;
-  }
-  [data-testid="stFileUploaderDropzone"] [data-testid="stFileUploaderFile"],
-  [data-testid="stFileUploaderDropzone"] [data-testid="stFileUploaderFileName"] {
-    min-width:0 !important;
-    max-width:100% !important;
-    overflow:hidden !important;
-    text-overflow:ellipsis;
-  }
-  [data-testid="stFileUploaderDropzone"] [data-testid="stFileUploaderFile"] {
-    width:100% !important;
-    flex:0 1 auto !important;
-    box-sizing:border-box !important;
-  }
-  [data-testid="stFileUploaderDropzone"] button {
-    width:min(100%, 230px) !important;
-    max-width:100% !important;
-    flex:0 0 auto !important;
-    margin-inline:auto !important;
-  }
-
-
-  /* Streamlit exibe miniatura/progresso do arquivo no mesmo grupo que o
-     seletor. Em telas estreitas, empilhamos os elementos para não transbordar. */
-  [data-testid="stFileUploader"],
-  [data-testid="stFileUploaderDropzone"],
-  [data-testid="stFileUploaderDropzone"] > div,
-  [data-testid="stFileUploaderDropzone"] > section {
-    box-sizing:border-box !important;
-    width:100% !important;
-    min-width:0 !important;
-    max-width:100% !important;
-  }
-  [data-testid="stFileUploaderDropzone"] {
-    overflow:hidden !important;
-    height:auto !important;
-    min-height:178px !important;
-    padding:18px 12px !important;
-  }
-  [data-testid="stFileUploaderDropzone"] > div,
-  [data-testid="stFileUploaderDropzone"] > section {
-    display:flex !important;
-    flex-direction:column !important;
-    flex-wrap:wrap !important;
-    align-items:center !important;
-    justify-content:center !important;
-    gap:10px !important;
-  }
-  [data-testid="stFileUploaderDropzone"] [data-testid="stFileUploaderFile"],
-  [data-testid="stFileUploaderDropzone"] [data-testid="stFileUploaderFileName"] {
-    min-width:0 !important;
-    max-width:100% !important;
-    overflow:hidden !important;
-    text-overflow:ellipsis;
-  }
-  [data-testid="stFileUploaderDropzone"] [data-testid="stFileUploaderFile"] {
-    width:100% !important;
-    flex:0 1 auto !important;
-    box-sizing:border-box !important;
-  }
-  [data-testid="stFileUploaderDropzone"] button {
-    display:block;
-    width:min(100%, 230px) !important;
-    max-width:100% !important;
-    flex:0 0 auto !important;
-    margin-inline:auto !important;
-  }
-
-
-  /* Com um arquivo presente no uploader, ocultar APENAS o botão nativo
-     de nova seleção enquanto o Streamlit envia/processa o arquivo.
-     A versão sem arquivo preserva o botão normalmente. */
-  [data-testid="stFileUploaderDropzone"]:has([data-testid="stFileUploaderFile"]) button,
-  [data-testid="stFileUploader"]:has([data-testid="stFileUploaderFile"])
-    [data-testid="stFileUploaderDropzone"] button,
-  [data-testid="stFileUploaderDropzone"]:has([data-testid="stFileUploaderFileName"]) button,
-  [data-testid="stFileUploader"]:has([data-testid="stFileUploaderFileName"])
-    [data-testid="stFileUploaderDropzone"] button {
-    display:none !important;
-  }
-  [data-testid="stFileUploaderDropzone"]:has([data-testid="stFileUploaderFile"]),
-  [data-testid="stFileUploaderDropzone"]:has([data-testid="stFileUploaderFileName"]) {
-    min-height:158px !important;
-  }
-  [data-testid="stFileUploaderDropzone"] [data-testid="stFileUploaderFile"] {
-    max-width:100% !important;
-    flex:1 1 100% !important;
-    box-sizing:border-box !important;
-  }
   .agro-results-title { font-size:22px; }
   .agro-legend { gap:12px; }
+}
+
+/* UPLOAD RESPONSIVO ESTÁVEL:
+   O Streamlit 2026 coloca o chip do arquivo junto do botão dentro da dropzone.
+   A posição do botão não depende da presença do chip ou da fase de upload.
+   Reservamos um espaço próprio abaixo do progresso para o botão nativo. */
+[data-testid="stFileUploader"],
+[data-testid="stFileUploaderDropzone"] {
+  box-sizing:border-box !important;
+  min-width:0 !important;
+  max-width:100% !important;
+}
+[data-testid="stFileUploaderDropzone"] {
+  position:relative !important;
+  overflow:hidden !important;
+  min-height:226px !important;
+  height:auto !important;
+  padding:18px 14px 83px !important;
+  justify-content:flex-start !important;
+  align-items:center !important;
+  gap:9px !important;
+}
+[data-testid="stFileUploaderDropzone"] > div,
+[data-testid="stFileUploaderDropzone"] > section {
+  box-sizing:border-box !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  display:flex !important;
+  flex-direction:column !important;
+  flex-wrap:wrap !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:8px !important;
+  margin:0 !important;
+}
+[data-testid="stFileUploaderDropzone"] :is(div, section):has(> button) {
+  min-width:0 !important;
+  max-width:100% !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:8px !important;
+}
+[data-testid="stFileUploaderDropzone"] [data-testid="stFileUploaderFile"],
+[data-testid="stFileUploaderDropzone"] [data-testid="stFileUploaderFileName"] {
+  box-sizing:border-box !important;
+  max-width:100% !important;
+  min-width:0 !important;
+  overflow:hidden !important;
+  text-overflow:ellipsis !important;
+}
+[data-testid="stFileUploaderDropzone"] button:not([aria-label="Add files"]) {
+  position:absolute !important;
+  left:50% !important;
+  right:auto !important;
+  top:auto !important;
+  bottom:16px !important;
+  transform:translateX(-50%) !important;
+  z-index:2 !important;
+  box-sizing:border-box !important;
+  display:block !important;
+  margin:0 !important;
+  min-width:0 !important;
+  width:190px !important;
+  max-width:calc(100% - 28px) !important;
+}
+@media (max-width:520px) {
+  [data-testid="stFileUploaderDropzone"] {
+    min-height:215px !important;
+    padding:15px 11px 79px !important;
+  }
+  [data-testid="stFileUploaderDropzone"]::after {
+    font-size:12px !important;
+  }
+  [data-testid="stFileUploaderDropzone"] button:not([aria-label="Add files"]) {
+    width:190px !important;
+    max-width:calc(100% - 24px) !important;
+  }
 }
 </style>
 """)
