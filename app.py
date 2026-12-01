@@ -221,6 +221,18 @@ div.stDownloadButton > button {
   border:1px solid #CBDDCE !important; border-radius:10px;
   min-height:45px; font-weight:620;
 }
+/* O botão Trocar imagem deve ter fundo verde suave e aspecto de ação secundária. */
+div.stButton > button[kind="secondary"] {
+  background:#E5F2E9 !important;
+  border:1px solid #B9D8C3 !important;
+  color:#245C39 !important;
+  font-weight:680 !important;
+}
+div.stButton > button[kind="secondary"]:hover {
+  background:#D8EBDD !important;
+  border-color:#8EB99D !important;
+  color:#19452D !important;
+}
 div.stButton > button[kind="secondary"]:hover,
 div.stDownloadButton > button:hover {
   background:#ECF6ED !important; border-color:#7DAD8D !important; color:#193E2A !important;
@@ -1067,25 +1079,27 @@ else:
 
             with coluna_download1:
                 st.download_button(
-                    "↓ Baixar máscara",
+                    "Baixar máscara",
                     data=imagem_para_png(
                         resultado["mascara"]
                     ),
                     file_name=f"{nome_base}_mascara.png",
                     mime="image/png",
                     type="primary",
+                    icon=":material/download:",
                     use_container_width=True
                 )
 
             with coluna_download2:
                 st.download_button(
-                    "↓ Baixar sobreposição",
+                    "Baixar sobreposição",
                     data=imagem_para_png(
                         resultado["sobreposicao"]
                     ),
                     file_name=f"{nome_base}_sobreposicao.png",
                     mime="image/png",
                     type="secondary",
+                    icon=":material/download:",
                     use_container_width=True
                 )
 
