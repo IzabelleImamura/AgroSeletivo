@@ -56,7 +56,7 @@ st.html("""
 [data-testid="stHeader"] { background: rgba(246,249,246,0.92); }
 .block-container {
   max-width: 1120px !important;
-  padding-top: 2.6rem !important;
+  padding-top: 4.6rem !important;
   padding-bottom: 2.5rem !important;
 }
 
@@ -72,7 +72,10 @@ st.html("""
   width:48px; height:48px; border-radius:15px;
   background: #DDEDE1; color:#245C39; flex:0 0 auto;
 }
-.agro-logo svg { width:27px; height:27px; }
+.agro-logo::before {
+  content:""; display:block; width:29px; height:29px;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23245C39' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21V11'/%3E%3Cpath d='M12 13C6 13 4 9 4 4c5 0 8 2 8 9Z'/%3E%3Cpath d='M12 15c0-6 3-9 8-9 0 5-2 9-8 9Z'/%3E%3Cpath d='M6 21h12'/%3E%3C/svg%3E");
+}
 .agro-brand { font-size:25px; font-weight:780; color:#163A27; letter-spacing:-.8px; line-height:1.1; }
 .agro-brand span { color:#288451; }
 .agro-brand-sub { font-size:11px; color:#7A8D7D; margin-top:5px; }
@@ -109,7 +112,13 @@ st.html("""
   width:44px; height:44px; display:flex; align-items:center; justify-content:center;
   background:#EBF5ED; color:#245C39; border-radius:13px; flex:0 0 44px;
 }
-.agro-panel-icon svg { width:23px; height:23px; }
+.agro-panel-icon::before {
+  content:""; display:block; width:24px; height:24px;
+  background-position:center; background-repeat:no-repeat;
+  background-size:contain;
+}
+.agro-icon-photo::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23245C39' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.6'/%3E%3Cpath d='m4 17 5-5 3.4 3.4 2.6-2.6 5 5'/%3E%3C/svg%3E"); }
+.agro-icon-done::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23245C39' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Cpath d='m7 12 3 3 7-7'/%3E%3C/svg%3E"); }
 .agro-panel-heading h2 { color:#193E2A; font-size:17px; font-weight:740; margin:0 0 4px; letter-spacing:-.2px; }
 .agro-panel-heading p { color:#768A7A; font-size:12px; margin:0; }
 .agro-upload-help {
@@ -227,7 +236,7 @@ div.stDownloadButton > button:focus-visible {
   font-size:11px; line-height:1.75; color:#829283;
 }
 @media (max-width:800px) {
-  .block-container { padding-top:2.5rem !important; padding-left:1.1rem !important; padding-right:1.1rem !important; }
+  .block-container { padding-top:4.6rem !important; padding-left:1.1rem !important; padding-right:1.1rem !important; }
   .agro-topbar { margin-bottom:29px; }
   .agro-hero h1 { font-size:30px; }
   .agro-steps { grid-template-columns:1fr; gap:9px; }
@@ -235,7 +244,7 @@ div.stDownloadButton > button:focus-visible {
   .agro-results-heading { margin-top:24px; }
 }
 @media (max-width:520px) {
-  .block-container { padding-top:2rem !important; padding-left:1rem !important; padding-right:1rem !important; }
+  .block-container { padding-top:4.4rem !important; padding-left:1rem !important; padding-right:1rem !important; }
   .agro-topbar { gap:8px; align-items:flex-start; }
   .agro-logo { width:41px; height:41px; border-radius:12px; }
   .agro-logo svg { width:23px; height:23px; }
@@ -550,15 +559,7 @@ def imagem_para_png(imagem):
 st.html("""
 <div class="agro-topbar">
   <div class="agro-identity">
-    <div class="agro-logo" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 21V11"/>
-        <path d="M12 13C6 13 4 9 4 4c5 0 8 2 8 9Z"/>
-        <path d="M12 15c0-6 3-9 8-9 0 5-2 9-8 9Z"/>
-        <path d="M6 21h12"/>
-      </svg>
-    </div>
+    <div class="agro-logo" aria-hidden="true"></div>
     <div>
       <div class="agro-brand">Agro<span>Seletivo</span></div>
       <div class="agro-brand-sub">Inteligência artificial aplicada à agricultura</div>
@@ -594,14 +595,7 @@ if foto_atual is None:
 
         st.html("""
         <div class="agro-panel-heading">
-          <div class="agro-panel-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="3"/>
-              <circle cx="8.5" cy="8.5" r="1.6"/>
-              <path d="m4 17 5-5 3.4 3.4 2.6-2.6 5 5"/>
-            </svg>
-          </div>
+          <div class="agro-panel-icon agro-icon-photo" aria-hidden="true"></div>
           <div>
             <h2>Selecione uma fotografia</h2>
             <p>Arraste uma imagem para a área abaixo ou clique no botão.</p>
@@ -708,13 +702,7 @@ else:
 
         st.html("""
         <div class="agro-panel-heading">
-          <div class="agro-panel-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="3"/>
-              <path d="m7 12 3 3 7-7"/>
-            </svg>
-          </div>
+          <div class="agro-panel-icon agro-icon-done" aria-hidden="true"></div>
           <div>
             <h2>Fotografia selecionada</h2>
             <p>Confira o arquivo e visualize o resultado da análise.</p>
