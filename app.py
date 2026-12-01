@@ -167,10 +167,24 @@ st.html("""
 }
 [data-testid="stFileUploaderDropzoneInstructions"],
 [data-testid="stFileUploaderDropzone"] > svg { display:none !important; }
-[data-testid="stFileUploaderDropzone"] > div {
-  width:100%; margin:3px 0 0 !important; display:flex;
-  order:2;
-  align-items:center; justify-content:center;
+/* O Streamlit pode usar div ou section como filho direto.
+   Ordenamos TODOS os filhos nativos depois do texto instrutivo. */
+[data-testid="stFileUploaderDropzone"] > * {
+  order: 3 !important;
+}
+[data-testid="stFileUploaderDropzone"]::before {
+  order: 1 !important;
+}
+[data-testid="stFileUploaderDropzone"]::after {
+  order: 2 !important;
+}
+[data-testid="stFileUploaderDropzone"] > div,
+[data-testid="stFileUploaderDropzone"] > section {
+  width:100%;
+  margin:3px 0 0 !important;
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
 [data-testid="stFileUploaderDropzone"] button {
   position:relative;
