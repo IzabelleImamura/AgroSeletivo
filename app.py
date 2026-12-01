@@ -425,9 +425,9 @@ div.stDownloadButton > button[kind="secondary"]:hover {
 [data-testid="stFileUploaderDropzone"] {
   position:relative !important;
   overflow:hidden !important;
-  min-height:226px !important;
+  min-height:166px !important;
   height:auto !important;
-  padding:18px 14px 83px !important;
+  padding:14px 14px 72px !important;
   justify-content:flex-start !important;
   align-items:center !important;
   gap:9px !important;
@@ -468,7 +468,7 @@ div.stDownloadButton > button[kind="secondary"]:hover {
   left:50% !important;
   right:auto !important;
   top:auto !important;
-  bottom:16px !important;
+  bottom:12px !important;
   transform:translateX(-50%) !important;
   z-index:2 !important;
   box-sizing:border-box !important;
@@ -480,8 +480,8 @@ div.stDownloadButton > button[kind="secondary"]:hover {
 }
 @media (max-width:520px) {
   [data-testid="stFileUploaderDropzone"] {
-    min-height:215px !important;
-    padding:15px 11px 79px !important;
+    min-height:176px !important;
+    padding:14px 11px 75px !important;
   }
   [data-testid="stFileUploaderDropzone"]::after {
     font-size:12px !important;
