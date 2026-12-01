@@ -497,6 +497,27 @@ div.stDownloadButton > button[kind="secondary"]:hover {
     margin-inline:auto !important;
   }
 
+
+  /* Com um arquivo presente no uploader, ocultar APENAS o botão nativo
+     de nova seleção enquanto o Streamlit envia/processa o arquivo.
+     A versão sem arquivo preserva o botão normalmente. */
+  [data-testid="stFileUploaderDropzone"]:has([data-testid="stFileUploaderFile"]) button,
+  [data-testid="stFileUploader"]:has([data-testid="stFileUploaderFile"])
+    [data-testid="stFileUploaderDropzone"] button,
+  [data-testid="stFileUploaderDropzone"]:has([data-testid="stFileUploaderFileName"]) button,
+  [data-testid="stFileUploader"]:has([data-testid="stFileUploaderFileName"])
+    [data-testid="stFileUploaderDropzone"] button {
+    display:none !important;
+  }
+  [data-testid="stFileUploaderDropzone"]:has([data-testid="stFileUploaderFile"]),
+  [data-testid="stFileUploaderDropzone"]:has([data-testid="stFileUploaderFileName"]) {
+    min-height:158px !important;
+  }
+  [data-testid="stFileUploaderDropzone"] [data-testid="stFileUploaderFile"] {
+    max-width:100% !important;
+    flex:1 1 100% !important;
+    box-sizing:border-box !important;
+  }
   .agro-results-title { font-size:22px; }
   .agro-legend { gap:12px; }
 }
