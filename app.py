@@ -173,6 +173,21 @@ st.html("""
   display:none !important;
 }
 [data-testid="stFileUploaderDropzone"] > svg { display:none !important; }
+
+/* O texto "200MB per file • PNG, JPG" é um elemento <small>
+   interno do Streamlit; ocultar o <small> SEM remover o contêiner
+   para não alterar o layout do progresso nem a posição do botão. */
+[data-testid="stFileUploader"] [data-testid="stFileUploaderDropzone"] small,
+[data-testid="stFileUploaderDropzone"] small,
+[data-testid="stFileUploaderDropzoneInstructions"] small,
+[data-testid="stFileDropzoneInstructions"] small {
+  display:none !important;
+  visibility:hidden !important;
+  height:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+
 /* O Streamlit pode usar div ou section como filho direto.
    Ordenamos TODOS os filhos nativos depois do texto instrutivo. */
 [data-testid="stFileUploaderDropzone"] > * {
