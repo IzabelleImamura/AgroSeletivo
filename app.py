@@ -229,6 +229,48 @@ div.stButton > button:focus-visible,
 div.stDownloadButton > button:focus-visible {
   outline:2px solid #4A9567; outline-offset:3px;
 }
+/* Ações de exportação: mesma hierarquia visual dos demais controles. */
+.agro-export-title {
+  font-size:15px;
+  font-weight:750;
+  color:#1B452F;
+  letter-spacing:-.2px;
+}
+.agro-export-caption {
+  margin-top:5px;
+  color:#819183;
+  font-size:11px;
+  line-height:1.5;
+}
+div.stDownloadButton > button {
+  min-height:47px !important;
+  font-weight:680 !important;
+  border-radius:11px !important;
+  transition:background .16s ease,border-color .16s ease,box-shadow .16s ease;
+  white-space:normal;
+}
+div.stDownloadButton > button[kind="primary"] {
+  background:#245C39 !important;
+  border:1px solid #245C39 !important;
+  color:#FFFFFF !important;
+  box-shadow:0 3px 10px rgba(36,92,57,.12);
+}
+div.stDownloadButton > button[kind="primary"]:hover {
+  background:#1D4E30 !important;
+  border-color:#1D4E30 !important;
+  color:#FFFFFF !important;
+  box-shadow:0 5px 15px rgba(36,92,57,.17);
+}
+div.stDownloadButton > button[kind="secondary"] {
+  background:#F4F9F5 !important;
+  border:1px solid #C8DCCC !important;
+  color:#245C39 !important;
+}
+div.stDownloadButton > button[kind="secondary"]:hover {
+  background:#EAF3EC !important;
+  border-color:#88B496 !important;
+  color:#193E2A !important;
+}
 .agro-file-name { color:#183D2A; font-size:14px; font-weight:750; overflow-wrap:anywhere; }
 .agro-file-details { color:#819182; font-size:12px; margin-top:5px; }
 .agro-status {
@@ -1008,48 +1050,46 @@ else:
             resultado["nome"]
         ).stem
 
-        coluna_espaco, coluna_download1, coluna_download2 = (
-            st.columns(
-                [3, 1.4, 1.7],
-                gap="small"
-            )
-        )
-
-        # ------------------------------
-        # BAIXAR MASCARA
-        # ------------------------------
-
-        with coluna_download1:
-
-            st.download_button(
-                "Baixar máscara",
-                data=imagem_para_png(
-                    resultado["mascara"]
-                ),
-                file_name=(
-                    f"{nome_base}_mascara.png"
-                ),
-                mime="image/png",
-                use_container_width=True
+        # Acoes agrupadas em um painel, em vez de botoes soltos.
+        with st.container(border=True):
+            coluna_info, coluna_download1, coluna_download2 = st.columns(
+                [2.05, 1.2, 1.45],
+                gap="small",
+                vertical_alignment="center"
             )
 
-        # ------------------------------
-        # BAIXAR SOBREPOSICAO
-        # ------------------------------
+            with coluna_info:
+                st.html("""
+                <div class="agro-export-title">Exportar resultados</div>
+                <div class="agro-export-caption">
+                  Salve os arquivos gerados em formato PNG.
+                </div>
+                """)
 
-        with coluna_download2:
+            with coluna_download1:
+                st.download_button(
+                    "↓ Baixar máscara",
+                    data=imagem_para_png(
+                        resultado["mascara"]
+                    ),
+                    file_name=f"{nome_base}_mascara.png",
+                    mime="image/png",
+                    type="primary",
+                    use_container_width=True
+                )
 
-            st.download_button(
-                "Baixar sobreposição",
-                data=imagem_para_png(
-                    resultado["sobreposicao"]
-                ),
-                file_name=(
-                    f"{nome_base}_sobreposicao.png"
-                ),
-                mime="image/png",
-                use_container_width=True
-            )
+            with coluna_download2:
+                st.download_button(
+                    "↓ Baixar sobreposição",
+                    data=imagem_para_png(
+                        resultado["sobreposicao"]
+                    ),
+                    file_name=f"{nome_base}_sobreposicao.png",
+                    mime="image/png",
+                    type="secondary",
+                    use_container_width=True
+                )
+
 
 
 
