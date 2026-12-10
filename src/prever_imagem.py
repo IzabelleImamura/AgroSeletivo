@@ -8,9 +8,7 @@ import segmentation_models_pytorch as smp
 from PIL import Image
 
 
-# ==========================================
-# 1. CONFIGURACOES E CAMINHOS
-# ==========================================
+# CONFIGURACOES E CAMINHOS
 
 RAIZ = Path(__file__).resolve().parent.parent
 
@@ -37,9 +35,7 @@ print("AGROSELETIVO - PRIMEIRA PREVISAO")
 print("Dispositivo:", DISPOSITIVO)
 
 
-# ==========================================
-# 2. CARREGAR O MODELO TREINADO
-# ==========================================
+# CARREGAR O MODELO TREINADO
 
 if not CAMINHO_MODELO.is_file():
     raise FileNotFoundError(
@@ -69,9 +65,7 @@ print("\nModelo carregado com sucesso!")
 print("Epoca do treinamento:", checkpoint["epoca"])
 
 
-# ==========================================
-# 3. ABRIR A FOTOGRAFIA
-# ==========================================
+# ABRIR A FOTOGRAFIA
 
 if not CAMINHO_IMAGEM.is_file():
     raise FileNotFoundError(
@@ -95,9 +89,7 @@ if (altura, largura) != (1024, 1024):
     )
 
 
-# ==========================================
-# 4. PREPARAR A NORMALIZACAO
-# ==========================================
+# PREPARAR A NORMALIZACAO
 
 media = torch.tensor(
     [0.485, 0.456, 0.406]
@@ -108,9 +100,7 @@ desvio = torch.tensor(
 ).view(3, 1, 1)
 
 
-# ==========================================
-# 5. REALIZAR A PREVISAO
-# ==========================================
+# REALIZAR A PREVISAO
 
 mascara_prevista = np.zeros(
     (1024, 1024),
@@ -153,9 +143,7 @@ with torch.inference_mode():
             ] = previsao
 
 
-# ==========================================
-# 6. TRANSFORMAR AS CLASSES EM CORES
-# ==========================================
+# TRANSFORMAR AS CLASSES EM CORES
 
 cores = np.array([
     [64, 64, 64],    # Solo: cinza
@@ -176,9 +164,7 @@ sobreposicao[regioes_plantas] = (
 ).astype(np.uint8)
 
 
-# ==========================================
-# 7. SALVAR OS RESULTADOS
-# ==========================================
+# SALVAR OS RESULTADOS
 
 caminho_mascara = (
     PASTA_RESULTADOS / "mascara_prevista.png"
