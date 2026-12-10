@@ -5,24 +5,24 @@ import numpy as np
 from PIL import Image
 
 
-# 1. Localizar a pasta principal do projeto
+# Localizar a pasta principal do projeto
 RAIZ = Path(__file__).resolve().parent.parent
 
-# 2. Nome da fotografia e da mascara
+# Nome da fotografia e da mascara
 nome_arquivo = "05-15_00028_P0030852.png"
 
-# 3. Definir os caminhos dos arquivos
+# Definir os caminhos dos arquivos
 caminho_imagem = RAIZ / "dados" / "amostras" / "imagens" / nome_arquivo
 caminho_mascara = RAIZ / "dados" / "amostras" / "mascaras" / nome_arquivo
 
-# 4. Verificar se os arquivos existem
+# Verificar se os arquivos existem
 if not caminho_imagem.exists():
     raise FileNotFoundError(f"Imagem nao encontrada: {caminho_imagem}")
 
 if not caminho_mascara.exists():
     raise FileNotFoundError(f"Mascara nao encontrada: {caminho_mascara}")
 
-# 5. Abrir a fotografia e a mascara
+# Abrir a fotografia e a mascara
 with Image.open(caminho_imagem) as imagem:
     tamanho_imagem = imagem.size
     modo_imagem = imagem.mode
@@ -32,7 +32,7 @@ with Image.open(caminho_mascara) as mascara:
     modo_mascara = mascara.mode
     dados_mascara = np.array(mascara)
 
-# 6. Mostrar informacoes
+# Mostrar informacoes
 print("=== AGROSELETIVO - VERIFICACAO DOS DADOS ===")
 
 print("\nFOTOGRAFIA")
@@ -44,13 +44,13 @@ print("Dimensoes:", tamanho_mascara)
 print("Modo:", modo_mascara)
 print("Formato dos dados:", dados_mascara.shape)
 
-# 7. Conferir se possuem as mesmas dimensoes
+# Conferir se possuem as mesmas dimensoes
 if tamanho_imagem == tamanho_mascara:
     print("\nDimensoes compativeis!")
 else:
     print("\nATENCAO: dimensoes diferentes!")
 
-# 8. Verificar os valores da mascara
+# Verificar os valores da mascara
 if dados_mascara.ndim == 2:
 
     valores, quantidades = np.unique(

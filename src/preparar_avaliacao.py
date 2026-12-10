@@ -2,9 +2,7 @@
 from pathlib import Path
 from zipfile import ZipFile, ZIP_STORED
 
-# ==========================================
-# 1. DEFINIR CAMINHOS
-# ==========================================
+# DEFINIR CAMINHOS
 
 RAIZ = Path(__file__).resolve().parent.parent
 
@@ -15,9 +13,7 @@ ZIP_PILOTO = RAIZ.parent / "AgroSeletivo_dados_piloto.zip"
 SAIDA = RAIZ.parent / "AgroSeletivo_avaliacao_722.zip"
 
 
-# ==========================================
-# 2. IDENTIFICAR AS 50 IMAGENS DO PILOTO
-# ==========================================
+# IDENTIFICAR AS 50 IMAGENS DO PILOTO
 
 with ZipFile(ZIP_PILOTO, "r") as pacote:
     conteudo = pacote.read(
@@ -34,9 +30,7 @@ if len(nomes_piloto) != 50:
     raise ValueError("Esperadas 50 imagens no piloto.")
 
 
-# ==========================================
-# 3. SEPARAR AS IMAGENS RESTANTES
-# ==========================================
+# SEPARAR AS IMAGENS RESTANTES
 
 pasta_imagens = PASTA_VAL / "imagens"
 pasta_mascaras = PASTA_VAL / "mascaras"
@@ -63,18 +57,14 @@ print("Utilizadas no piloto:", len(nomes_piloto))
 print("Reservadas para avaliacao:", len(nomes_reservados))
 
 
-# ==========================================
-# 4. CONFERIR OS PARES
-# ==========================================
+# CONFERIR OS PARES
 
 for nome in nomes_reservados:
     if not (pasta_mascaras / nome).is_file():
         raise FileNotFoundError(f"Mascara ausente: {nome}")
 
 
-# ==========================================
-# 5. CRIAR O PACOTE DE AVALIACAO
-# ==========================================
+# CRIAR O PACOTE DE AVALIACAO
 
 with ZipFile(SAIDA, "w", compression=ZIP_STORED) as pacote:
 
@@ -96,9 +86,7 @@ with ZipFile(SAIDA, "w", compression=ZIP_STORED) as pacote:
         )
 
 
-# ==========================================
-# 6. CONFERIR O RESULTADO
-# ==========================================
+# CONFERIR O RESULTADO
 
 with ZipFile(SAIDA, "r") as pacote:
     quantidade = len(pacote.namelist())

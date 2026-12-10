@@ -1,4 +1,4 @@
-# Dependências mínimas do projeto; registrar versões exatas antes da entrega final.
+# Dependências da aplicação e dos scripts de desenvolvimento.
 # PyTorch: em alguns ambientes a instalação depende da plataforma (CPU/CUDA).
 numpy
 Pillow

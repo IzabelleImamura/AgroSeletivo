@@ -2,9 +2,7 @@
 from pathlib import Path
 from zipfile import ZipFile, ZIP_STORED
 
-# ==========================================
-# 1. DEFINIR OS CAMINHOS
-# ==========================================
+# DEFINIR OS CAMINHOS
 
 RAIZ = Path(__file__).resolve().parent.parent
 
@@ -17,9 +15,7 @@ PASTA_MASCARAS = PASTA_TREINO / "mascaras"
 SAIDA = RAIZ.parent / "AgroSeletivo_treino_completo.zip"
 
 
-# ==========================================
-# 2. VERIFICAR OS ARQUIVOS
-# ==========================================
+# VERIFICAR OS ARQUIVOS
 
 imagens = sorted(PASTA_IMAGENS.glob("*.png"))
 mascaras = sorted(PASTA_MASCARAS.glob("*.png"))
@@ -38,9 +34,7 @@ print("Fotografias:", len(imagens))
 print("Mascaras:", len(mascaras))
 
 
-# ==========================================
-# 3. CRIAR O PACOTE
-# ==========================================
+# CRIAR O PACOTE
 
 with ZipFile(SAIDA, "w", compression=ZIP_STORED) as pacote:
 
@@ -62,9 +56,7 @@ with ZipFile(SAIDA, "w", compression=ZIP_STORED) as pacote:
             print(f"Processados: {indice}/1407")
 
 
-# ==========================================
-# 4. CONFERIR O PACOTE
-# ==========================================
+# CONFERIR O PACOTE
 
 with ZipFile(SAIDA, "r") as pacote:
     quantidade_arquivos = len(pacote.namelist())
