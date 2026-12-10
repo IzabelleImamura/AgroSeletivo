@@ -1,90 +1,77 @@
 # AgroSeletivo
 
-**Prova de conceito acadêmica de inteligência artificial para segmentação semântica de lavouras.** O objetivo é classificar cada pixel de uma fotografia RGB em **solo/fundo**, **planta cultivada** ou **planta daninha**, e exibir máscara colorida e sobreposição.
+Projeto acadêmico da disciplina SIN 323 – Inteligência Artificial, do curso de Sistemas de Informação da UFV, Campus Rio Paranaíba.
 
-> **Situação (21/11/2026):** scripts de preparação e testes publicados neste repositório; modelo final treinado e aplicativo Streamlit executado localmente. O notebook completo e a versão final do `app.py` **ainda precisam ser enviados do ambiente local**. O checkpoint final permanece fora do GitHub. Portanto, este repositório, isoladamente, ainda não é reprodução completa do sistema final.
+O AgroSeletivo é uma aplicação web para segmentação semântica de fotografias de lavouras de beterraba. O modelo classifica cada pixel em solo, cultura agrícola ou planta daninha e apresenta a máscara de segmentação e sua sobreposição à fotografia original.
 
-## Resultados registrados
+**Aplicação:** [agroseletivo.streamlit.app](https://agroseletivo.streamlit.app)
 
-| Métrica | 50 imagens de validação de desenvolvimento | 722 imagens reservadas para avaliação |
+## Metodologia
+
+Utilizamos o dataset PhenoBench, com 1.407 fotografias para treinamento, 50 para validação e 722 reservadas para avaliação final. As imagens de 1024 × 1024 pixels foram preparadas em recortes de 512 × 512 e normalizadas com as estatísticas do ImageNet. Os cinco rótulos originais foram agrupados em três classes.
+
+O modelo é uma U-Net com encoder MobileNetV2 pré-treinado no ImageNet. O treinamento final foi realizado no Google Colab durante cinco épocas, com AdamW, taxa de aprendizado de 0,0001, lotes de dois recortes e Cross-Entropy ponderada (pesos 1,00; 2,72; 13,28). O checkpoint da terceira época foi selecionado pela IoU de plantas daninhas na validação.
+
+## Resultados
+
+| Métrica | Validação (50 imagens) | Avaliação final (722 imagens) |
 |---|---:|---:|
-| IoU solo/fundo | 99,12% | 99,09% |
-| IoU planta cultivada | 92,81% | 93,10% |
-| IoU planta daninha | 56,12% | **55,32%** |
-| Precisão daninha | 63,84% | 63,09% |
-| Recall daninha | 82,28% | 81,78% |
+| IoU solo | 99,12% | 99,09% |
+| IoU cultura agrícola | 92,81% | 93,10% |
+| IoU plantas daninhas | 56,12% | 55,32% |
+| Precisão plantas daninhas | 63,84% | 63,09% |
+| Recall plantas daninhas | 82,28% | 81,78% |
 
-As 722 imagens são disjuntas por nome das 50 de desenvolvimento, mas provêm da mesma base **PhenoBench**. Os resultados **não** demonstram generalização para outros campos, safras ou espécies.
+As métricas são calculadas por pixel, não por planta individual. Os dois conjuntos de avaliação são distintos por nome, mas pertencem ao PhenoBench. O projeto é uma prova de conceito e não está validado para orientar decisões agronômicas em campo.
 
-## Dados e método
+## Organização
 
-- Dataset: [PhenoBench](https://www.phenobench.org/dataset.html), 1.407 imagens de treinamento e 772 de validação, imagens 1024×1024.
-- Rótulos originais: 0 fundo, 1 cultura, 2 daninha, 3 cultura parcial, 4 daninha parcial. O projeto reagrupa 3→1 e 4→2.
-- Recortes usados para o modelo: 512×512 pixels; fotos normalizadas com médias/desvios do ImageNet.
-- Arquitetura: **U-Net**, encoder **MobileNetV2**, três classes.
-- Aprendizado: modelo iniciado com encoder pré-treinado no ImageNet, depois ajustado aos rótulos agrícolas; uso de Cross-Entropy ponderada para lidar com o desbalanceamento.
-- Exibição: cinza (solo), verde (cultura) e vermelho (daninha). Na aplicação local, recortes são reunidos na resolução original e podem ser salvos em PNG.
+- `app.py`: aplicação Streamlit e inferência.
+- `notebooks/AgroSeletivo_Treinamento.ipynb`: experimentos, treinamento e avaliação no Colab.
+- `src/`: scripts de preparação, verificação e análise dos dados, configuração do modelo e testes iniciais.
+- `requirements.txt`: bibliotecas necessárias.
+- `dados/`, `modelos/`, `resultados/`: diretórios locais para dados, pesos e resultados.
+- `docs/`: diretório reservado à documentação.
 
-## Estrutura atual do repositório
+Os dados originais não estão incluídos no repositório. O checkpoint está disponível na [release v1.0.0](https://github.com/IzabelleImamura/AgroSeletivo/releases/tag/v1.0.0).
 
-```text
-AgroSeletivo/
-├── README.md
-├── .gitignore
-├── requirements.txt               # dependências mínimas, sem versões fixadas
-├── dados/                         # mantidos localmente, não publicados
-├── docs/
-│   └── GUIA_ESTUDO_APRESENTACAO.md
-├── modelos/                       # checkpoint local, não publicado
-├── notebooks/                     # notebook Colab ainda pendente
-├── resultados/
-└── src/
-    ├── verificar_amostra.py
-    ├── visualizar_amostra.py
-    ├── verificar_dataset.py
-    ├── testar_rotulos.py
-    ├── dataset_agroseletivo.py
-    ├── analisar_distribuicao.py
-    ├── analisar_recortes.py
-    ├── modelo_agroseletivo.py
-    └── testar_treinamento.py
-```
+## Executar a aplicação
 
-## Executar os testes locais
+Com Python instalado, na raiz do repositório:
 
-Os scripts em `src/` pressupõem que o dataset esteja disponível na estrutura de pastas esperada por eles (veja `dataset_agroseletivo.py`). Em Windows, com Python instalado:
-
-```powershell
+```bash
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python src/verificar_dataset.py
-python src/dataset_agroseletivo.py
-python src/modelo_agroseletivo.py
 ```
 
-Para rodar **a aplicação final**, depois de trazer o `app.py` validado para a raiz e colocar o checkpoint em `modelos/unet_completo_ponderado_melhor.pt`:
+Ative o ambiente virtual (`.venv\Scripts\activate` no Windows ou `source .venv/bin/activate` no Linux/macOS) e execute:
 
-```powershell
+```bash
+python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-A aplicação carrega o checkpoint no CPU e faz inferência, **não retreina** o modelo. A documentação mais extensa explica seleção, treino no Colab e métricas.
+Na primeira análise, a aplicação baixa o checkpoint da release caso ele não esteja em `modelos/unet_completo_ponderado_melhor.pt`. É necessário acesso à internet para esse download. A aplicação executa a inferência na CPU, sem retreinar o modelo.
 
-## Guia completo para entender e apresentar
+## Treinamento e avaliação
 
-**[Dossiê técnico, passo a passo, métricas, perguntas da banca e checklist](docs/GUIA_ESTUDO_APRESENTACAO.md).**
+O notebook registra o experimento piloto, os experimentos com a função de perda ponderada, o treinamento final e a avaliação reservada. Para reproduzi-los, obtenha o PhenoBench e organize as fotografias e máscaras PNG correspondentes:
 
-## Próximos itens para fechar o projeto
+```text
+dados/phenobench/
+  train/imagens/
+  train/mascaras/
+  val/imagens/
+  val/mascaras/
+```
 
-- [ ] Copiar a versão final e **testada** de `app.py` do VS Code para o repositório.
-- [ ] Exportar o notebook de treinamento do Colab para `notebooks/` após revisão dos outputs e caminhos.
-- [ ] Registrar versões exatas dos pacotes; o `requirements.txt` é uma lista inicial, não um ambiente totalmente fixado.
-- [ ] Guardar configuração, sementes, logs e lista de nomes das 50 e das 722 imagens para auditoria da avaliação.
-- [ ] Testar a reprodução da inferência em instalação limpa, com checkpoint obtido por mecanismo próprio.
+Os scripts `src/preparar_pacote_colab.py`, `src/preparar_treino_completo.py` e `src/preparar_avaliacao.py` geram os arquivos ZIP usados no notebook. Execute-os nessa ordem e coloque os pacotes em `AgroSeletivo/dados/` no Google Drive antes de executar as células no Colab. O notebook utiliza uma GPU NVIDIA; os caminhos podem precisar de ajuste conforme o ambiente.
 
-## Licença e referência dos dados
+As dependências do aplicativo não estão totalmente fixadas por versão; a reprodução exata dos experimentos também depende do ambiente e dos dados utilizados.
 
-O PhenoBench é de autoria de Weyler e colaboradores (IEEE TPAMI, 2024); referência: [DOI 10.1109/TPAMI.2024.3419548](https://doi.org/10.1109/TPAMI.2024.3419548). O [site oficial](https://www.phenobench.org/dataset.html) declara **CC BY-SA 4.0**; é prudente também conferir o arquivo de licença na cópia utilizada antes de redistribuir imagens ou máscaras. O dataset original e os checkpoints não estão incluídos neste repositório.
+## Referências
 
-**Uso educacional:** os resultados são experimentais, não um sistema validado para decisões agronômicas.
+- Weyler et al. PhenoBench: A Large Dataset and Benchmarks for Semantic Image Interpretation in the Agricultural Domain. IEEE TPAMI, 2024. [DOI](https://doi.org/10.1109/TPAMI.2024.3419548) · [Dataset](https://www.phenobench.org/dataset.html).
+- Ronneberger, Fischer e Brox. U-Net: Convolutional Networks for Biomedical Image Segmentation. MICCAI, 2015.
+- Sandler et al. MobileNetV2: Inverted Residuals and Linear Bottlenecks. CVPR, 2018.
+
+A utilização e redistribuição dos dados devem respeitar a licença do PhenoBench.
