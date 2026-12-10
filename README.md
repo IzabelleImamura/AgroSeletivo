@@ -31,7 +31,6 @@ As métricas são calculadas por pixel, não por planta individual. Os dois conj
 - `src/`: scripts de preparação, verificação e análise dos dados, configuração do modelo e testes iniciais.
 - `requirements.txt`: bibliotecas necessárias.
 - `dados/`, `modelos/`, `resultados/`: diretórios locais para dados, pesos e resultados.
-- `docs/`: diretório reservado à documentação.
 
 Os dados originais não estão incluídos no repositório. O checkpoint está disponível na [release v1.0.0](https://github.com/IzabelleImamura/AgroSeletivo/releases/tag/v1.0.0).
 
