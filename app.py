@@ -12,9 +12,7 @@ import torch
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 
-# ==========================================
-# 1. CONFIGURACAO DA APLICACAO
-# ==========================================
+# CONFIGURACAO DA APLICACAO
 
 st.set_page_config(
     page_title="AgroSeletivo",
@@ -33,9 +31,7 @@ TAMANHO_RECORTE = 512
 MAX_PIXELS = 12_000_000
 
 
-# ==========================================
-# 2. IDENTIDADE VISUAL — TEMA CLARO
-# ==========================================
+# IDENTIDADE VISUAL — TEMA CLARO
 
 # Toda a personalizacao visual fica isolada do codigo de inferencia.
 # O upload continua sendo o componente nativo e acessivel do Streamlit.
@@ -494,9 +490,7 @@ div.stDownloadButton > button[kind="secondary"]:hover {
 </style>
 """)
 
-# ==========================================
-# 3. GERENCIAMENTO DA APLICACAO
-# ==========================================
+# GERENCIAMENTO DA APLICACAO
 
 # Guardar a fotografia e o resultado entre
 # as atualizacoes automaticas do Streamlit.
@@ -526,9 +520,7 @@ def limpar_analise():
     st.rerun()
 
 
-# ==========================================
-# 4. CARREGAR A REDE NEURAL
-# ==========================================
+# CARREGAR A REDE NEURAL
 
 
 @st.cache_resource(show_spinner=False)
@@ -597,9 +589,7 @@ def carregar_modelo():
     return modelo
 
 
-# ==========================================
-# 5. ABRIR E VALIDAR A FOTOGRAFIA
-# ==========================================
+# ABRIR E VALIDAR A FOTOGRAFIA
 
 def abrir_fotografia(dados):
 
@@ -623,9 +613,7 @@ def abrir_fotografia(dados):
     return fotografia
 
 
-# ==========================================
-# 6. EXECUTAR A SEGMENTACAO
-# ==========================================
+# EXECUTAR A SEGMENTACAO
 
 def analisar_fotografia(fotografia, modelo):
 
@@ -641,9 +629,7 @@ def analisar_fotografia(fotografia, modelo):
         dtype=np.uint8
     )
 
-    # ======================================
-    # 6.1. NORMALIZACAO
-    # ======================================
+    # NORMALIZACAO
 
     media = torch.tensor(
         [0.485, 0.456, 0.406]
@@ -653,9 +639,7 @@ def analisar_fotografia(fotografia, modelo):
         [0.229, 0.224, 0.225]
     ).view(3, 1, 1)
 
-    # ======================================
-    # 6.2. PROCESSAMENTO POR RECORTES
-    # ======================================
+    # PROCESSAMENTO POR RECORTES
 
     with torch.inference_mode():
 
@@ -735,9 +719,7 @@ def analisar_fotografia(fotografia, modelo):
                     x:x + largura_recorte
                 ] = previsao
 
-    # ======================================
-    # 6.3. CRIAR A MASCARA COLORIDA
-    # ======================================
+    # CRIAR A MASCARA COLORIDA
 
     cores = np.array([
         [64, 64, 64],     # Solo
@@ -749,9 +731,7 @@ def analisar_fotografia(fotografia, modelo):
         mascara_prevista
     ]
 
-    # ======================================
-    # 6.4. CRIAR A SOBREPOSICAO
-    # ======================================
+    # CRIAR A SOBREPOSICAO
 
     sobreposicao = imagem.copy()
 
@@ -768,9 +748,7 @@ def analisar_fotografia(fotografia, modelo):
     )
 
 
-# ==========================================
-# 7. PREPARAR IMAGEM PARA DOWNLOAD
-# ==========================================
+# PREPARAR IMAGEM PARA DOWNLOAD
 
 def imagem_para_png(imagem):
 
@@ -784,9 +762,7 @@ def imagem_para_png(imagem):
     return memoria.getvalue()
 
 
-# ==========================================
-# 8. CABECALHO E HERO
-# ==========================================
+# CABECALHO E HERO
 
 st.html("""
 <div class="agro-topbar">
@@ -810,9 +786,7 @@ st.html("""
 </div>
 """)
 
-# ==========================================
-# 9.1. ESTADO INICIAL: SELECIONAR IMAGEM
-# ==========================================
+# ESTADO INICIAL: SELECIONAR IMAGEM
 
 foto_atual = st.session_state["foto_atual"]
 
@@ -871,9 +845,7 @@ if foto_atual is None:
     </div>
     """)
 
-    # ======================================
     # VALIDAR A FOTOGRAFIA ENVIADA
-    # ======================================
 
 
     
@@ -910,9 +882,7 @@ if foto_atual is None:
             st.rerun()
 
 
-# ==========================================
-# 9.2. ESTADO COM FOTOGRAFIA SELECIONADA
-# ==========================================
+# ESTADO COM FOTOGRAFIA SELECIONADA
 
 else:
 
@@ -949,9 +919,7 @@ else:
             vertical_alignment="center"
         )
 
-        # ==================================
-        # 9.2.1. MINIATURA E NOME
-        # ==================================
+        # MINIATURA E NOME
 
         with coluna_arquivo:
 
@@ -989,9 +957,7 @@ else:
                     """
                 )
 
-        # ==================================
-        # 9.2.2. CONTROLES A DIREITA
-        # ==================================
+        # CONTROLES A DIREITA
 
         with coluna_controles:
 
@@ -1067,9 +1033,7 @@ else:
                         limpar_analise()
 
 
-    # ======================================
-    # 10. EXECUTAR A ANALISE
-    # ======================================
+    # EXECUTAR A ANALISE
 
     if analisar:
 
@@ -1112,9 +1076,7 @@ else:
             st.rerun()
 
 
-    # ======================================
-    # 11. MOSTRAR OS RESULTADOS
-    # ======================================
+    # MOSTRAR OS RESULTADOS
 
     if imagem_analisada:
 
@@ -1205,9 +1167,7 @@ else:
 
 
 
-        # ==================================
-        # 11.3. DOWNLOAD DOS RESULTADOS
-        # ==================================
+        # DOWNLOAD DOS RESULTADOS
 
         nome_base = Path(
             resultado["nome"]
@@ -1258,9 +1218,7 @@ else:
 
 
 
-# ==========================================
-# 12. RODAPE
-# ==========================================
+# RODAPE
 
 st.html("""
 <div class="agro-footer">
